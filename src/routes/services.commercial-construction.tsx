@@ -48,6 +48,8 @@ import {
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
+import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
+import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
 // Authentic project assets
 import commercialHeroImg from "@/assets/commercial.jpg";
@@ -63,6 +65,27 @@ import commercialWalkwayImg from "@/assets/gallery/472207359_901603012043242_515
 import finishedLivingImg from "@/assets/gallery/471820344_899268765610000_5275763543525178002_n.jpg";
 
 export const Route = createFileRoute("/services/commercial-construction")({
+  head: () =>
+    buildPageHead({
+      title: "Commercial Construction Contractor in NJ | MEZIU CONSTRUCTION LLC",
+      description: "Commercial general contractor in Cliffwood, Monmouth & Middlesex County, NJ. Storefront build-outs, tenant fit-outs, commercial masonry, concrete & renovations. Free estimates.",
+      path: "/services/commercial-construction",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/#services" },
+        { name: "Commercial Construction", path: "/services/commercial-construction" },
+      ],
+      schemas: [
+        buildServiceSchema({
+          name: "Commercial Construction Services in NJ",
+          serviceType: "Commercial Construction",
+          description: "Commercial general contractor in Cliffwood, Monmouth & Middlesex County, NJ. Storefront build-outs, tenant fit-outs, commercial masonry, concrete & renovations. Free estimates.",
+          path: "/services/commercial-construction",
+          offers: ["Commercial Storefront & Office Build-Outs","Commercial Masonry & CMU Block Work","Commercial Concrete Slabs, Curbs & ADA Ramps","Retail & Tenant Improvements","Commercial Building Renovations"],
+        }),
+        buildFaqSchema(COMMERCIAL_FAQS),
+      ],
+    }),
   component: CommercialConstructionPage,
 });
 
@@ -185,7 +208,7 @@ const COMMERCIAL_SERVICES_DATA = [
       { name: "Seamless Architectural Integration", detail: "Matching existing commercial masonry, curtain walls, and rooflines." },
     ],
     image: commercialExteriorImg,
-    alt: "Commercial building structural addition under construction in Northern NJ",
+    alt: "Commercial building structural addition under construction in Central & Monmouth County NJ",
   },
   {
     id: "storefront-construction-facades",
@@ -396,26 +419,26 @@ const COMMERCIAL_PORTFOLIO = [
   },
 ];
 
-/* ── Northern NJ Service Towns ── */
+/* ── Central & Monmouth County NJ Service Towns ── */
 const TOWNS = [
   "Cliffwood (HQ)",
-  "Clifton",
-  "Passaic",
-  "Paterson",
-  "Hackensack",
-  "Elmwood Park",
-  "Lodi",
-  "Saddle Brook",
-  "Paramus",
-  "Wayne",
-  "Ridgewood",
-  "Glen Rock",
-  "Fair Lawn",
-  "Allendale",
-  "Wyckoff",
-  "Bergen County",
-  "Passaic County",
-  "Essex County",
+  "Aberdeen",
+  "Matawan",
+  "Old Bridge",
+  "Hazlet",
+  "Holmdel",
+  "Middletown",
+  "Keyport",
+  "Marlboro",
+  "Sayreville",
+  "South Amboy",
+  "Red Bank",
+  "Freehold",
+  "Woodbridge",
+  "Edison",
+  "Monmouth County",
+  "Middlesex County",
+  "40-Mile NJ Radius",
 ];
 
 /* ── 11 Commercial FAQs ── */
@@ -516,7 +539,7 @@ function CommercialConstructionPage() {
 
                 {/* Main Headline */}
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.08]">
-                  Expert <span className="text-[#E56E1A]">Commercial Construction</span> Services
+                  Commercial Construction <span className="text-[#E56E1A]">Contractor in NJ</span>
                 </h1>
 
                 {/* Sub-headline */}
@@ -575,9 +598,9 @@ function CommercialConstructionPage() {
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100 group">
                   <img
                     src={commercialHeroImg}
-                    alt="Completed commercial storefront construction in Northern New Jersey"
+                    alt="Completed commercial storefront construction in Monmouth & Middlesex County, NJ"
                     className="w-full h-[420px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  fetchPriority="high" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   
                   {/* Floating Trust Card Overlay */}
@@ -612,9 +635,9 @@ function CommercialConstructionPage() {
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-100">
                   <img
                     src={commercialInteriorImg}
-                    alt="Modern corporate office renovation in Northern NJ"
+                    alt="Modern corporate office renovation in Central & Monmouth County NJ"
                     className="w-full h-80 object-cover"
-                  />
+                  loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-bold">
                     Turnkey Design-Build, ADA Compliance &amp; On-Time Delivery
@@ -647,13 +670,13 @@ function CommercialConstructionPage() {
 
                 <div className="space-y-4 text-base text-slate-600 leading-relaxed">
                   <p>
-                    "Your commercial space is more than just a building—it's the face of your business, the workspace for your team, and the destination for your customers. At <strong className="text-slate-900 font-semibold">{BUSINESS.name}</strong>, we understand the critical role that quality construction plays in your business success.
+                    Your commercial space is more than just a building—it's the face of your business, the workspace for your team, and the destination for your customers. At <strong className="text-slate-900 font-semibold">{BUSINESS.name}</strong>, we understand the critical role that quality construction plays in your business success.
                   </p>
                   <p>
                     As a family-owned business with over 15 years of hands-on experience, we specialize in commercial construction projects of all sizes. Whether you need a new storefront, an office renovation, a restaurant build-out, or a complete commercial building, our experienced team delivers professional results on time and on budget. We serve businesses across Cliffwood, NJ, and a 40-mile radius.
                   </p>
                   <p className="font-medium text-slate-800 bg-orange-50/60 p-4 rounded-2xl border-l-4 border-[#E56E1A]">
-                    Fully licensed, insured, and bonded, we stand behind every project with a commitment to quality, transparency, and customer satisfaction. We understand the importance of minimizing business disruption and meeting strict deadlines."
+                    Fully licensed, insured, and bonded, we stand behind every project with a commitment to quality, transparency, and customer satisfaction. We understand the importance of minimizing business disruption and meeting strict deadlines.
                   </p>
                 </div>
 
@@ -662,28 +685,28 @@ function CommercialConstructionPage() {
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">ADA &amp; OSHA Code Compliance</h4>
+                      <h3 className="text-xs font-bold text-slate-900">ADA &amp; OSHA Code Compliance</h3>
                       <p className="text-[11px] text-slate-500">Full municipal building &amp; health code passing</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Off-Hours Construction Shifts</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Off-Hours Construction Shifts</h3>
                       <p className="text-[11px] text-slate-500">Overnight and weekend work for zero downtime</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Direct Owner Accountability</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Direct Owner Accountability</h3>
                       <p className="text-[11px] text-slate-500">Luan Meziu on-site managing all trades</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h3>
                       <p className="text-[11px] text-slate-500">Hablamos español con total fluidez</p>
                     </div>
                   </div>
@@ -784,14 +807,14 @@ function CommercialConstructionPage() {
                       {/* Left/Right Image */}
                       <div className={cn("lg:col-span-5", isEven ? "lg:order-1" : "lg:order-2")}>
                         <div
-                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Northern NJ" })}
+                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Central & Monmouth County NJ" })}
                           className="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-100 group cursor-pointer"
                         >
                           <img
                             src={svc.image}
                             alt={svc.alt}
                             className="w-full h-72 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
-                          />
+                          loading="lazy" decoding="async" />
                           <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-slate-900 text-xs font-bold shadow-lg">
                               <ZoomIn className="w-3.5 h-3.5 text-[#E56E1A]" />
@@ -920,7 +943,7 @@ function CommercialConstructionPage() {
                   Our Commercial Construction Portfolio
                 </h2>
                 <p className="text-base text-slate-600">
-                  Real Projects. Real Quality. Browse examples of our commercial buildouts, renovations, and site work across Northern New Jersey.
+                  Real Projects. Real Quality. Browse examples of our commercial buildouts, renovations, and site work across Monmouth & Middlesex County, NJ.
                 </p>
               </div>
 
@@ -946,7 +969,7 @@ function CommercialConstructionPage() {
                       src={proj.image}
                       alt={proj.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    loading="lazy" decoding="async" />
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-black uppercase tracking-wide text-slate-900 shadow-sm">
                       {proj.category}
                     </div>
@@ -985,7 +1008,7 @@ function CommercialConstructionPage() {
             
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-950">
-                Serving Northern New Jersey Commercial Markets
+                Serving Monmouth & Middlesex County, NJ Commercial Markets
               </h2>
               <p className="text-sm text-slate-600">
                 We provide expert commercial construction services within a 40-mile radius of Cliffwood, NJ, including:
@@ -1104,12 +1127,13 @@ function CommercialConstructionPage() {
             {/* Reassurance Footer Quote */}
             <div className="pt-6 border-t border-white/20 max-w-3xl mx-auto">
               <p className="text-xs sm:text-sm text-white/85 italic leading-relaxed">
-                "{BUSINESS.name} is a family-owned, licensed, and insured commercial construction contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first concept to the final handover."
-              </p>
+                "{BUSINESS.name} is a family-owned, licensed, and insured commercial construction contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first concept to the final handover.
+                  </p>
             </div>
 
           </div>
         </section>
+        <ServiceCrossLinks serviceKey="commercial-construction" />
       </main>
 
       {/* ── LIGHTBOX MODAL ── */}
@@ -1134,7 +1158,7 @@ function CommercialConstructionPage() {
               src={selectedImage.src}
               alt={selectedImage.title}
               className="w-full max-h-[75vh] object-contain rounded-2xl bg-slate-100"
-            />
+            loading="lazy" decoding="async" />
 
             <div className="p-4 flex items-center justify-between">
               <div>

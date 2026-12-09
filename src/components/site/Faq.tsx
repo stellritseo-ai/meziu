@@ -1,53 +1,24 @@
 import { useState } from "react";
-import { Plus, Minus, CheckCircle2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Plus, Minus, CheckCircle2, ArrowRight } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { FAQS } from "@/lib/site";
 
 import welcomeVideo from "@/assets/gallery/AQOHLqwFZEsmhgLa8-hIuoXIfcCRoeXOJmKhRmXqaDMwSWljspmz7MtZHsJMyX7zlZbWasfwuC9FdqBnX5okvTstZUyamX0xwj-_-Q0.mp4";
 import renovation from "@/assets/renovation.jpg";
 
-type FaqItem = {
-  q: string;
-  a: string;
-  cat: string;
-};
-
-const FAQ_LIST: FaqItem[] = [
-  {
-    q: "What areas does MEZIU CONSTRUCTION LLC serve?",
-    a: "We proudly serve Cliffwood, NJ, Monmouth County, Middlesex County, and surrounding New Jersey communities within a 40-mile service radius.",
-    cat: "Coverage",
-  },
-  {
-    q: "What construction & remodeling services do you provide?",
-    a: "Our full-spectrum services include masonry, structural concrete flatwork, kitchen remodeling, bathroom renovation, house additions, stone brickwork, paver driveways & patios, retaining walls, roofing, framing, handyman repairs, and commercial build-outs.",
-    cat: "Services",
-  },
-  {
-    q: "Do you work on commercial properties?",
-    a: "Yes. MEZIU CONSTRUCTION LLC provides comprehensive commercial construction, storefront build-outs, concrete foundation work, and facility renovations across Northern NJ.",
-    cat: "Commercial",
-  },
-  {
-    q: "Are you licensed, insured, and bonded in New Jersey?",
-    a: "Yes. MEZIU CONSTRUCTION LLC is fully licensed, insured, and bonded master contractor in the state of New Jersey. We adhere to all local building codes and safety regulations.",
-    cat: "Licensing",
-  },
-  {
-    q: "When are your regular business hours?",
-    a: "Our master crew and office team are available Monday through Friday from 7:00 AM to 6:00 PM. We schedule weekend on-site consultations by appointment.",
-    cat: "Hours",
-  },
-  {
-    q: "Do you offer emergency masonry or structural repair services?",
-    a: "Yes. Emergency structural, masonry, or weather-damage repair services are available during regular operational hours. Call (201) 844-2427 for immediate dispatch.",
-    cat: "Emergency",
-  },
-  {
-    q: "How can I request a free on-site estimate?",
-    a: "Requesting a free estimate is fast and easy! Call us directly at (201) 844-2427, email meziullc@gmail.com, or fill out our online contact form to schedule an on-site consultation.",
-    cat: "Estimates",
-  },
-];
+const FAQ_CATEGORIES = [
+  "Local Contractor",
+  "Service Areas",
+  "Masonry",
+  "Concrete Cost",
+  "Pavers vs Concrete",
+  "Renovations",
+  "Timelines",
+  "Repair vs Replace",
+  "Licensing & Commercial",
+  "Free Estimates",
+] as const;
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -62,170 +33,64 @@ export function Faq() {
       <div className="pointer-events-none absolute -top-40 right-10 w-[500px] h-[350px] rounded-full bg-primary/10 blur-[120px]" />
 
       <div className="container-x">
-
-        {/* ── MOBILE: Section Header only (no video) ── */}
-        <div className="lg:hidden mb-8">
-          <Reveal>
-            {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest mb-4 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              <span>Frequently Asked Questions</span>
-            </div>
-
-            {/* Headline */}
-            <h2 className="text-foreground leading-tight tracking-tight capitalize font-extrabold text-[22px] mb-3">
-              Clear Answers For Your{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-500 to-primary">
-                Construction
-              </span>{" "}
-              Project
-            </h2>
-
-            <p className="text-muted-foreground text-sm font-medium leading-relaxed mb-6">
-              Everything you need to know about our masonry, concrete, kitchen, bathroom, and structural remodeling services in Cliffwood &amp; New Jersey.
-            </p>
-
-            {/* Video Showcase Card — visible on mobile too */}
-            <div className="rounded-2xl bg-slate-950 border border-border/80 shadow-xl overflow-hidden relative group h-[220px]">
-              <video
-                src={welcomeVideo}
-                poster={renovation}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-              {/* Overlay badge */}
-              <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-md border border-white/20 text-white rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Our Work In Action</span>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* ── MOBILE: Accordion only ── */}
-        <div className="lg:hidden space-y-2.5">
-          {FAQ_LIST.map((faq, index) => {
-            const isOpen = openIndex === index;
-            const numStr = (index + 1).toString().padStart(2, "0");
-            return (
-              <div
-                key={faq.q}
-                className={`relative rounded-xl border transition-all duration-300 overflow-hidden ${
-                  isOpen
-                    ? "bg-card border-primary/60 shadow-md shadow-primary/5"
-                    : "bg-card/70 border-border/80 hover:border-primary/40 hover:bg-card shadow-sm"
-                }`}
-              >
-                {isOpen && (
-                  <div className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-primary via-amber-500 to-primary rounded-r-full" />
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(index)}
-                  className="w-full py-3.5 px-4 text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div className="flex items-center gap-3 min-w-0 flex-1 pr-2">
-                    <div
-                      className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 transition-all duration-300 ${
-                        isOpen
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "bg-primary/10 text-primary border border-primary/20"
-                      }`}
-                    >
-                      {numStr}
-                    </div>
-
-                    <div className="space-y-0.5 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full">
-                          {faq.cat}
-                        </span>
-                      </div>
-                      <h3 className="font-extrabold text-foreground text-xs leading-snug">
-                        {faq.q}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
-                      isOpen
-                        ? "bg-primary border-primary text-primary-foreground shadow-sm"
-                        : "bg-muted border-border text-muted-foreground"
-                    }`}
-                  >
-                    {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-4 pb-4 pt-0 border-t border-border/40">
-                    <p className="text-muted-foreground text-xs leading-relaxed font-medium pt-3">
-                      {faq.a}
-                    </p>
-                    <div className="mt-3 pt-3 border-t border-border/40 flex flex-wrap items-center gap-3 text-[11px] font-bold text-foreground">
-                      <div className="flex items-center gap-1 text-primary">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Cliffwood NJ Headquarters</span>
-                      </div>
-                      <div className="flex items-center gap-1 text-emerald-500">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>100% Upfront Transparent Pricing</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* ── DESKTOP: Two-column layout ── */}
-        <div className="hidden lg:grid lg:grid-cols-[0.85fr_1.15fr] gap-16 items-start">
-          {/* Left Column: sticky header + video */}
-          <Reveal className="sticky top-28">
-            {/* Eyebrow Badge */}
+        {/* Single responsive layout (eliminates duplicate headings & duplicate videos in DOM) */}
+        <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
+          {/* Left Column: sticky header + showcase video */}
+          <Reveal className="lg:sticky lg:top-28">
             <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest mb-5 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               <span>Frequently Asked Questions</span>
             </div>
 
-            {/* Headline */}
-            <h2 className="text-foreground leading-tight tracking-tight capitalize font-extrabold text-[23px] mt-0 mb-3">
+            <h2 className="text-foreground leading-tight tracking-tight font-extrabold text-[22px] sm:text-[26px] mt-0 mb-3">
               Clear Answers For Your{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-500 to-primary">
-                Construction
+                New Jersey Construction
               </span>{" "}
               Project
             </h2>
 
-            <p className="text-muted-foreground text-sm font-medium leading-relaxed mb-8">
-              Everything you need to know about our masonry, concrete, kitchen, bathroom, and structural remodeling services in Cliffwood &amp; New Jersey.
+            <p className="text-muted-foreground text-sm font-medium leading-relaxed mb-6">
+              Direct, practical answers about general contracting, masonry, concrete driveways, paver patios, and remodeling in Cliffwood, Monmouth County, and Middlesex County, NJ.
             </p>
 
             {/* Video Showcase Card */}
-            <div className="rounded-3xl bg-slate-950 border border-border/80 shadow-2xl overflow-hidden relative group h-[380px] w-full">
+            <div className="rounded-2xl lg:rounded-3xl bg-slate-950 border border-border/80 shadow-2xl overflow-hidden relative group h-[220px] lg:h-[360px] w-full mb-5">
               <video
                 src={welcomeVideo}
                 poster={renovation}
-                autoPlay
-                loop
+                preload="none"
                 muted
+                loop
                 playsInline
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                controls
+                width={800}
+                height={450}
+                className="w-full h-full object-cover"
               />
+              <div className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-md border border-white/20 text-white rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Our Craftsmanship In Action</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/guides"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-primary hover:underline"
+              >
+                <span>Read Material Comparison Guides</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </Reveal>
 
-          {/* Right Column: Accordion List */}
+          {/* Right Column: Accessible Accordion List synchronized with Homepage FAQPage JSON-LD */}
           <Reveal delay={100} className="space-y-2.5">
-            {FAQ_LIST.map((faq, index) => {
+            {FAQS.map((faq, index) => {
               const isOpen = openIndex === index;
               const numStr = (index + 1).toString().padStart(2, "0");
+              const category = FAQ_CATEGORIES[index] ?? "Construction";
 
               return (
                 <div
@@ -240,68 +105,71 @@ export function Faq() {
                     <div className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-primary via-amber-500 to-primary rounded-r-full" />
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(index)}
-                    className="w-full py-3.5 px-5 text-left flex items-center justify-between gap-3 cursor-pointer pl-6"
-                  >
-                    <div className="flex items-center gap-3 min-w-0 flex-1 pr-2">
-                      <div
-                        className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 transition-all duration-300 ${
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${index}`}
+                      onClick={() => toggleFaq(index)}
+                      className="w-full py-3.5 px-4 lg:px-5 text-left flex items-center justify-between gap-3 cursor-pointer lg:pl-6"
+                    >
+                      <div className="flex items-center gap-3 min-w-0 flex-1 pr-2">
+                        <span
+                          className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 transition-all duration-300 ${
+                            isOpen
+                              ? "bg-primary text-primary-foreground shadow-sm"
+                              : "bg-primary/10 text-primary border border-primary/20"
+                          }`}
+                        >
+                          {numStr}
+                        </span>
+
+                        <span className="space-y-0.5 min-w-0 block">
+                          <span className="inline-flex items-center text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full">
+                            {category}
+                          </span>
+                          <span className="block font-extrabold text-foreground text-xs sm:text-sm leading-snug mt-0.5">
+                            {faq.q}
+                          </span>
+                        </span>
+                      </div>
+
+                      <span
+                        className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
                           isOpen
-                            ? "bg-primary text-primary-foreground shadow-sm"
-                            : "bg-primary/10 text-primary border border-primary/20"
+                            ? "bg-primary border-primary text-primary-foreground shadow-sm"
+                            : "bg-muted border-border text-muted-foreground"
                         }`}
                       >
-                        {numStr}
+                        {isOpen ? <Minus className="w-3.5 h-3.5" aria-hidden="true" /> : <Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+                      </span>
+                    </button>
+                  </h3>
+
+                  <div
+                    id={`faq-panel-${index}`}
+                    hidden={!isOpen}
+                    className="px-4 lg:px-6 pb-4 pt-0 border-t border-border/40"
+                  >
+                    <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed font-medium pt-3">
+                      {faq.a}
+                    </p>
+                    <div className="mt-3 pt-3 border-t border-border/40 flex flex-wrap items-center gap-3 text-[11px] font-bold text-foreground">
+                      <div className="flex items-center gap-1 text-primary">
+                        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Cliffwood, NJ Headquarters</span>
                       </div>
-
-                      <div className="space-y-0.5 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="inline-flex items-center text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full">
-                            {faq.cat}
-                          </span>
-                        </div>
-                        <h3 className="font-extrabold text-foreground text-sm leading-snug">
-                          {faq.q}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <div
-                      className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
-                        isOpen
-                          ? "bg-primary border-primary text-primary-foreground rotate-180 shadow-sm"
-                          : "bg-muted border-border text-muted-foreground"
-                      }`}
-                    >
-                      {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                    </div>
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-6 pb-4 pt-0 border-t border-border/40">
-                      <p className="text-muted-foreground text-sm leading-relaxed font-medium pt-3">
-                        {faq.a}
-                      </p>
-                      <div className="mt-3 pt-3 border-t border-border/40 flex flex-wrap items-center gap-3 text-[11px] font-bold text-foreground">
-                        <div className="flex items-center gap-1 text-primary">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Cliffwood NJ Headquarters</span>
-                        </div>
-                        <div className="flex items-center gap-1 text-emerald-500">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>100% Upfront Transparent Pricing</span>
-                        </div>
+                      <div className="flex items-center gap-1 text-emerald-500">
+                        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Free Written On-Site Estimates</span>
                       </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
           </Reveal>
         </div>
-
       </div>
     </section>
   );

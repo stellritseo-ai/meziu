@@ -25,6 +25,7 @@ import {
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
+import { buildPageHead, SITE_URL } from "@/lib/seo";
 
 // Existing authentic primary assets
 import masonryImg from "@/assets/masonry.jpg";
@@ -52,79 +53,44 @@ const videoModules = import.meta.glob<{ default: string }>(
 const imageList = Object.values(imageModules).map((m) => m.default);
 const videoList = Object.values(videoModules).map((m) => m.default);
 
-const TITLE = "Our Projects | MEZIU CONSTRUCTION LLC — Completed Work in Cliffwood & NJ";
+const TITLE = "Construction & Masonry Portfolio | MEZIU CONSTRUCTION LLC — Cliffwood, NJ";
 const DESCRIPTION =
-  "Explore the portfolio of MEZIU CONSTRUCTION LLC. See our completed masonry, concrete, kitchen, bathroom, and commercial projects across Cliffwood, NJ, and New Jersey.";
+  "View completed masonry, concrete driveway, paver patio, kitchen, bathroom, addition, and commercial construction projects by MEZIU CONSTRUCTION LLC in Cliffwood & NJ.";
 
 export const Route = createFileRoute("/projects")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/projects" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/projects" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/projects",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects" },
+      ],
+      schemas: [
+        {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
+          "@id": `${SITE_URL}/projects#webpage`,
+          url: `${SITE_URL}/projects`,
           name: "MEZIU CONSTRUCTION LLC Project Portfolio",
           description: DESCRIPTION,
           mainEntity: {
             "@type": "ItemList",
             itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Natural Stone Retaining Wall & Paver Driveway - Cliffwood, NJ",
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Complete Kitchen & Master Bathroom Renovation - Paramus, NJ",
-              },
-              {
-                "@type": "ListItem",
-                position: 3,
-                name: "Commercial Concrete Slab & Steps - Hackensack, NJ",
-              },
-              {
-                "@type": "ListItem",
-                position: 4,
-                name: "Two-Story Home Addition - Ridgewood, NJ",
-              },
-              {
-                "@type": "ListItem",
-                position: 5,
-                name: "Brick Chimney Repair & Front Porch Rebuild - Passaic County, NJ",
-              },
-              {
-                "@type": "ListItem",
-                position: 6,
-                name: "Full Home Remodel - Clifton, NJ",
-              },
-              {
-                "@type": "ListItem",
-                position: 7,
-                name: "Paver Patio with Fire Pit & Built-In Seating - Wayne, NJ",
-              },
-              {
-                "@type": "ListItem",
-                position: 8,
-                name: "Commercial Storefront Build-Out - Cliffwood, NJ",
-              },
+              { "@type": "ListItem", position: 1, name: "Natural Stone Retaining Wall & Paver Driveway — Cliffwood, NJ" },
+              { "@type": "ListItem", position: 2, name: "Complete Kitchen & Primary Bathroom Renovation — Monmouth County, NJ" },
+              { "@type": "ListItem", position: 3, name: "Commercial Concrete Slab & Reinforced Steps — Central NJ" },
+              { "@type": "ListItem", position: 4, name: "Two-Story Home Addition — New Jersey" },
+              { "@type": "ListItem", position: 5, name: "Brick Chimney Repair & Front Porch Rebuild — Cliffwood, NJ" },
+              { "@type": "ListItem", position: 6, name: "Full Home Remodel & Interior Renovation — New Jersey" },
+              { "@type": "ListItem", position: 7, name: "Paver Patio with Fire Pit & Built-In Seating — Monmouth County, NJ" },
+              { "@type": "ListItem", position: 8, name: "Commercial Storefront Build-Out — Cliffwood, NJ" },
             ],
           },
-        }),
-      },
-    ],
-  }),
+        },
+      ],
+    }),
   component: ProjectsPage,
 });
 
@@ -322,53 +288,51 @@ const GALLERY_MEDIA: GalleryItem[] = [
     id: `vid-${i}`,
     type: "video" as const,
     src,
-    title: [
-      "Masonry & Foundation Walkthrough",
-      "Concrete Pouring & Leveling",
-      "Kitchen & Tile Remodel In-Progress",
-      "Patio & Paver Installation Work",
-      "Home Addition Framing Video",
-      "Commercial Storefront Progress",
-    ][i % 6] || `On-Site Project Video #${i + 1}`,
-    category: ["Masonry", "Concrete", "Remodeling", "Pavers", "Additions", "Commercial"][i % 6],
-    location: ["Cliffwood, NJ", "Cliffwood, NJ", "Cliffwood, NJ", "Cliffwood, NJ", "Cliffwood, NJ", "Cliffwood, NJ"][i % 6],
+    title:
+      [
+        "Masonry & Foundation Walkthrough",
+        "Concrete Pouring & Leveling",
+        "Kitchen & Tile Remodel In-Progress",
+        "Patio & Paver Installation Work",
+        "Home Addition Framing Video",
+        "Commercial Storefront Progress",
+      ][i % 6] ?? `On-Site Project Video #${i + 1}`,
+    category:
+      ["Masonry", "Concrete", "Remodeling", "Pavers", "Additions", "Commercial"][i % 6] ?? "Masonry",
+    location: "Cliffwood & NJ Service Area",
   })),
   ...imageList.map((src, i) => {
     const titles = [
       "Concrete Driveway Installation",
       "Kitchen Backsplash & Countertops",
       "Bathroom Tile & Shower Renovation",
-      "Retaining Wall & Landscaping",
-      "Home Addition – Sunroom",
+      "Retaining Wall & Hardscaping",
+      "Home Addition & Exterior Carpentry",
       "Commercial Flooring & Finishing",
       "Stone Walkway & Entry Steps",
-      "Full Basement Renovation",
+      "Interior Basement & Framing Renovation",
       "Custom Paver Patio & Border",
       "Brick Chimney Repointing",
       "Foundation Wall Reinforcement",
-      "Master Suite Bathroom Remodel",
+      "Primary Bathroom Remodel",
     ];
-    const locs = [
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
-      "Cliffwood, NJ",
+    const cats = [
+      "Concrete",
+      "Kitchens",
+      "Bathrooms",
+      "Masonry",
+      "Additions",
+      "Commercial",
+      "Pavers",
+      "Renovations",
     ];
     return {
       id: `img-${i}`,
       type: "image" as const,
       src,
-      title: titles[i % titles.length],
-      category: ["Concrete", "Kitchens", "Bathrooms", "Masonry", "Additions", "Commercial", "Pavers", "Renovations"][i % 8],
-      location: locs[i % locs.length],
+      title: titles[i % titles.length] ?? `Construction Project Photo #${i + 1}`,
+      category: cats[i % cats.length] ?? "Masonry",
+      location: "Cliffwood & NJ Service Area",
     };
   }),
 ];
@@ -462,7 +426,7 @@ function ProjectsPage() {
               {/* Hero Action Button */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
-                  href={`tel:${BUSINESS.phone}`}
+                  href={BUSINESS.phoneHref}
                   className="inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#E56E1A] to-[#F17B24] px-8 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-lg shadow-orange-500/25 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <Phone className="w-4 h-4 fill-current" />
@@ -581,23 +545,29 @@ function ProjectsPage() {
                     {/* Visual Media Column (6 cols) */}
                     <div className={`lg:col-span-6 space-y-4 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
                       {/* Main Featured Case Study Photo */}
-                      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md group">
-                        <img
-                          src={project.images[0].src}
-                          alt={project.images[0].caption}
-                          className="h-[280px] sm:h-[340px] w-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                        <div className="absolute top-3 left-3 flex items-center gap-2">
-                          <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200 text-slate-900 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-                            <MapPin className="w-3 h-3 text-[#E56E1A]" />
-                            <span>{project.location}</span>
-                          </span>
+                      {project.images[0] && (
+                        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md group">
+                          <img
+                            src={project.images[0].src}
+                            alt={project.images[0].caption}
+                            loading="lazy"
+                            decoding="async"
+                            width={800}
+                            height={520}
+                            className="h-[280px] sm:h-[340px] w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                          <div className="absolute top-3 left-3 flex items-center gap-2">
+                            <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200 text-slate-900 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                              <MapPin className="w-3 h-3 text-[#E56E1A]" aria-hidden="true" />
+                              <span>{project.location}</span>
+                            </span>
+                          </div>
+                          <div className="absolute bottom-3 inset-x-3 p-2.5 rounded-xl bg-slate-950/85 backdrop-blur-md text-white text-[11px] font-semibold flex items-center justify-between">
+                            <span>{project.images[0].caption}</span>
+                            <span className="text-amber-400 font-bold">Featured Case #{idx + 1}</span>
+                          </div>
                         </div>
-                        <div className="absolute bottom-3 inset-x-3 p-2.5 rounded-xl bg-slate-950/85 backdrop-blur-md text-white text-[11px] font-semibold flex items-center justify-between">
-                          <span>{project.images[0].caption}</span>
-                          <span className="text-amber-400 font-bold">Featured Case #{idx + 1}</span>
-                        </div>
-                      </div>
+                      )}
 
                       {/* Secondary Thumbnail Gallery Row */}
                       <div className="grid grid-cols-2 gap-3">
@@ -676,7 +646,7 @@ function ProjectsPage() {
                       {/* Action Row */}
                       <div className="pt-2 flex items-center gap-3">
                         <a
-                          href={`tel:${BUSINESS.phone}`}
+                          href={BUSINESS.phoneHref}
                           className="inline-flex h-11 items-center gap-2 rounded-full bg-[#E56E1A] px-6 text-xs font-black uppercase tracking-wider text-white shadow-md hover:bg-[#d46215] transition-all cursor-pointer"
                         >
                           <Phone className="w-3.5 h-3.5 fill-current" />
@@ -865,7 +835,7 @@ function ProjectsPage() {
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={`tel:${BUSINESS.phone}`}
+                href={BUSINESS.phoneHref}
                 className="inline-flex h-13 items-center justify-center gap-3 rounded-full bg-slate-950 px-8 sm:px-9 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-2xl transition-all duration-300 hover:bg-slate-900 hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-[#E56E1A] fill-current" />
@@ -955,7 +925,7 @@ function ProjectsPage() {
               </div>
 
               <a
-                href={`tel:${BUSINESS.phone}`}
+                href={BUSINESS.phoneHref}
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-slate-900 text-white text-xs font-bold px-4 py-2 hover:bg-[#E56E1A] transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />

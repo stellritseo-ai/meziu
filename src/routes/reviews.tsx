@@ -19,11 +19,14 @@ import {
   ExternalLink,
   Search,
   BadgeCheck,
+  AlertCircle,
 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
 import { sendZohoEmail } from "@/lib/email";
+import { trackEvent } from "@/lib/analytics";
+import { buildPageHead, SITE_URL } from "@/lib/seo";
 
 import masonryImg from "@/assets/masonry.jpg";
 import paversImg from "@/assets/pavers.jpg";
@@ -362,58 +365,36 @@ export const ALL_GOOGLE_REVIEWS: GoogleReview[] = [
     location: "Northern NJ",
     category: "General Contracting",
     positives: ["Quality", "Professionalism"],
-    highlight: "Rated 5/5 for outstanding Quality and Professionalism.",
-    text: "Top rated contractor experience. Verified 5-star positive review for Quality and Professionalism.",
+    highlight: "5-star Google rating highlighting Quality and Professionalism.",
+    text: "5-star Google rating highlighting Quality and Professionalism (no additional comment left).",
   },
 ];
 
 export const Route = createFileRoute("/reviews")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/reviews" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/reviews" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
+  head: () =>
+    buildPageHead({
+      title: "Client Reviews | MEZIU CONSTRUCTION LLC — Cliffwood, NJ",
+      description:
+        "Read customer feedback for MEZIU CONSTRUCTION LLC from residential and commercial masonry, concrete, and remodeling clients across Cliffwood and New Jersey.",
+      path: "/reviews",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Reviews", path: "/reviews" },
+      ],
+      schemas: [
+        {
           "@context": "https://schema.org",
-          "@type": "GeneralContractor",
-          name: "MEZIU CONSTRUCTION LLC",
-          telephone: "+1-201-844-2427",
-          email: "meziullc@gmail.com",
-          url: "https://www.google.com/search?q=Meziu+Construction",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Cliffwood",
-            addressRegion: "NJ",
-            addressCountry: "US",
-          },
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "5.0",
-            bestRating: "5",
-            worstRating: "1",
-            ratingCount: "22",
-            reviewCount: "22",
-          },
-          review: ALL_GOOGLE_REVIEWS.map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.name, url: r.contribUrl },
-            datePublished: r.timeAgo,
-            reviewRating: { "@type": "Rating", ratingValue: String(r.rating) },
-            reviewBody: r.text,
-          })),
-        }),
-      },
-    ],
-  }),
+          "@type": "WebPage",
+          "@id": `${SITE_URL}/reviews#webpage`,
+          url: `${SITE_URL}/reviews`,
+          name: "Customer Reviews — MEZIU CONSTRUCTION LLC",
+          description:
+            "Verified customer feedback and testimonials for MEZIU CONSTRUCTION LLC in Cliffwood, NJ.",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          about: { "@id": `${SITE_URL}/#organization` },
+        },
+      ],
+    }),
   component: ReviewsPage,
 });
 
@@ -505,6 +486,8 @@ function ReviewsPage() {
           },
         },
       });
+      trackEvent("review_form_submit", { rating: formRating, project_type: projectType });
+      form.reset();
       setSubmitted(true);
     } catch (err) {
       console.error("Zoho Email Error:", err);

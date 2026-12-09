@@ -39,6 +39,8 @@ import {
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
+import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
+import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
 // Authentic project assets
 import stoneworkHeroImg from "@/assets/stonework.jpg";
@@ -54,6 +56,27 @@ import stoneWalkwayImg from "@/assets/gallery/472207359_901603012043242_51524071
 import stoneFacadeImg from "@/assets/gallery/471818170_899901515546725_6274472070519864859_n.jpg";
 
 export const Route = createFileRoute("/services/stonework")({
+  head: () =>
+    buildPageHead({
+      title: "Stone Masonry & Retaining Wall Contractor NJ | MEZIU CONSTRUCTION LLC",
+      description: "Natural stone retaining walls, stone veneer facades, stone steps & outdoor masonry in Cliffwood, Monmouth & Middlesex County, NJ. Engineered for NJ slopes & weather.",
+      path: "/services/stonework",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/#services" },
+        { name: "Stone Work & Walls", path: "/services/stonework" },
+      ],
+      schemas: [
+        buildServiceSchema({
+          name: "Stone Work & Retaining Wall Installation in NJ",
+          serviceType: "Stone Masonry & Retaining Walls",
+          description: "Natural stone retaining walls, stone veneer facades, stone steps & outdoor masonry in Cliffwood, Monmouth & Middlesex County, NJ. Engineered for NJ slopes & weather.",
+          path: "/services/stonework",
+          offers: ["Natural Stone & Block Retaining Walls","Stone Veneer Facades & Chimneys","Natural Stone Steps & Entryways","Outdoor Seating Walls & Pillars","Erosion Control & Drainage Backfill"],
+        }),
+        buildFaqSchema(STONEWORK_FAQS),
+      ],
+    }),
   component: StoneWorkWallsPage,
 });
 
@@ -210,7 +233,7 @@ const STONEWORK_SERVICES_DATA = [
       { name: "Siloxane Water-Repellent Sealers", detail: "Deep-penetrating breathable sealers that block moisture while allowing vapors out." },
     ],
     image: masonryImg,
-    alt: "Historic stone wall repointing and structural restoration in Northern NJ",
+    alt: "Historic stone wall repointing and structural restoration in Central & Monmouth County NJ",
   },
   {
     id: "commercial-stone-work",
@@ -381,26 +404,26 @@ const STONEWORK_PORTFOLIO = [
   },
 ];
 
-/* ── Northern NJ Service Towns ── */
+/* ── Central & Monmouth County NJ Service Towns ── */
 const TOWNS = [
   "Cliffwood (HQ)",
-  "Clifton",
-  "Passaic",
-  "Paterson",
-  "Hackensack",
-  "Elmwood Park",
-  "Lodi",
-  "Saddle Brook",
-  "Paramus",
-  "Wayne",
-  "Ridgewood",
-  "Glen Rock",
-  "Fair Lawn",
-  "Allendale",
-  "Wyckoff",
-  "Bergen County",
-  "Passaic County",
-  "Essex County",
+  "Aberdeen",
+  "Matawan",
+  "Old Bridge",
+  "Hazlet",
+  "Holmdel",
+  "Middletown",
+  "Keyport",
+  "Marlboro",
+  "Sayreville",
+  "South Amboy",
+  "Red Bank",
+  "Freehold",
+  "Woodbridge",
+  "Edison",
+  "Monmouth County",
+  "Middlesex County",
+  "40-Mile NJ Radius",
 ];
 
 /* ── 9 Stone Work FAQs ── */
@@ -431,7 +454,7 @@ const STONEWORK_FAQS = [
   },
   {
     q: "Do you work on commercial stone properties?",
-    a: "Yes! We provide commercial stone work for office buildings, retail plazas, restaurants, corporate entrance monuments, and multi-family communities across Northern New Jersey.",
+    a: "Yes! We provide commercial stone work for office buildings, retail plazas, restaurants, corporate entrance monuments, and multi-family communities across Monmouth & Middlesex County, NJ.",
   },
   {
     q: "Do you offer emergency stone repairs?",
@@ -493,7 +516,7 @@ function StoneWorkWallsPage() {
 
                 {/* Main Headline */}
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.08]">
-                  Expert <span className="text-[#E56E1A]">Stone Work</span> &amp; Walls
+                  Stone Masonry &amp; <span className="text-[#E56E1A]">Retaining Walls</span> in NJ
                 </h1>
 
                 {/* Sub-headline */}
@@ -537,7 +560,7 @@ function StoneWorkWallsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
-                    <span className="text-xs font-bold text-slate-800">4.9/5 Star Rating</span>
+                    <span className="text-xs font-bold text-slate-800">Est. 2009 • Family-Owned</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-[#E56E1A] shrink-0" />
@@ -554,7 +577,7 @@ function StoneWorkWallsPage() {
                     src={stoneworkHeroImg}
                     alt="Master natural stone retaining wall and custom masonry in Cliffwood, NJ"
                     className="w-full h-[420px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  fetchPriority="high" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   
                   {/* Floating Trust Card Overlay */}
@@ -591,7 +614,7 @@ function StoneWorkWallsPage() {
                     src={stoneWallRetainingImg}
                     alt="Natural stone retaining wall with paver driveway"
                     className="w-full h-80 object-cover"
-                  />
+                  loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-bold">
                     Natural Stone Retaining Wall &amp; Engineered Drainage
@@ -639,28 +662,28 @@ function StoneWorkWallsPage() {
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Natural &amp; Cultured Stone</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Natural &amp; Cultured Stone</h3>
                       <p className="text-[11px] text-slate-500">Fieldstone, bluestone, granite, and ledger veneer</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Engineered Geotechnical Drainage</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Engineered Geotechnical Drainage</h3>
                       <p className="text-[11px] text-slate-500">French drains and gravel relieving pressure</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Direct Owner Oversight</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Direct Owner Oversight</h3>
                       <p className="text-[11px] text-slate-500">Luan Meziu on-site ensuring master masonry</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h3>
                       <p className="text-[11px] text-slate-500">Hablamos español con total fluidez</p>
                     </div>
                   </div>
@@ -761,14 +784,14 @@ function StoneWorkWallsPage() {
                       {/* Left/Right Image */}
                       <div className={cn("lg:col-span-5", isEven ? "lg:order-1" : "lg:order-2")}>
                         <div
-                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Northern NJ" })}
+                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Central & Monmouth County NJ" })}
                           className="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-100 group cursor-pointer"
                         >
                           <img
                             src={svc.image}
                             alt={svc.alt}
                             className="w-full h-72 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
-                          />
+                          loading="lazy" decoding="async" />
                           <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-slate-900 text-xs font-bold shadow-lg">
                               <ZoomIn className="w-3.5 h-3.5 text-[#E56E1A]" />
@@ -923,7 +946,7 @@ function StoneWorkWallsPage() {
                       src={proj.image}
                       alt={proj.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    loading="lazy" decoding="async" />
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-black uppercase tracking-wide text-slate-900 shadow-sm">
                       {proj.category}
                     </div>
@@ -962,7 +985,7 @@ function StoneWorkWallsPage() {
             
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-950">
-                Serving Northern New Jersey
+                Serving Monmouth & Middlesex County, NJ
               </h2>
               <p className="text-sm text-slate-600">
                 We provide expert stone work and wall services within a 40-mile radius of Cliffwood, NJ, including:
@@ -1081,12 +1104,13 @@ function StoneWorkWallsPage() {
             {/* Reassurance Footer Quote */}
             <div className="pt-6 border-t border-white/20 max-w-3xl mx-auto">
               <p className="text-xs sm:text-sm text-white/85 italic leading-relaxed">
-                "{BUSINESS.name} is a family-owned, licensed, and insured stone work contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first stone to the final finish."
-              </p>
+                "{BUSINESS.name} is a family-owned, licensed, and insured stone work contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first stone to the final finish.
+                  </p>
             </div>
 
           </div>
         </section>
+        <ServiceCrossLinks serviceKey="stonework" />
       </main>
 
       {/* ── LIGHTBOX MODAL ── */}
@@ -1111,7 +1135,7 @@ function StoneWorkWallsPage() {
               src={selectedImage.src}
               alt={selectedImage.title}
               className="w-full max-h-[75vh] object-contain rounded-2xl bg-slate-100"
-            />
+            loading="lazy" decoding="async" />
 
             <div className="p-4 flex items-center justify-between">
               <div>

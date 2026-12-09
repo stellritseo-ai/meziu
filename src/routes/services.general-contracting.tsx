@@ -45,6 +45,8 @@ import {
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
+import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
+import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
 // Authentic project assets
 import interiorHeroImg from "@/assets/interior.jpg";
@@ -60,6 +62,27 @@ import bathroomSuiteImg from "@/assets/gallery/471969025_901036092099934_5228165
 import stoneStepsImg from "@/assets/gallery/471993762_901602662043277_5877206412694686898_n.jpg";
 
 export const Route = createFileRoute("/services/general-contracting")({
+  head: () =>
+    buildPageHead({
+      title: "Licensed General Contractor in Cliffwood & Monmouth County, NJ | MEZIU",
+      description: "Full-service residential & commercial general contractor in Cliffwood, Monmouth & Middlesex County, NJ. Turnkey project management, repairs, carpentry & renovations since 2009.",
+      path: "/services/general-contracting",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/#services" },
+        { name: "General Contracting", path: "/services/general-contracting" },
+      ],
+      schemas: [
+        buildServiceSchema({
+          name: "General Contracting & Handyman Services in NJ",
+          serviceType: "General Contracting",
+          description: "Full-service residential & commercial general contractor in Cliffwood, Monmouth & Middlesex County, NJ. Turnkey project management, repairs, carpentry & renovations since 2009.",
+          path: "/services/general-contracting",
+          offers: ["Turnkey Residential General Contracting","Structural Repairs & Framing","Interior Carpentry, Drywall & Painting","Multi-Trade Project Management","Property Maintenance & Handyman Repairs"],
+        }),
+        buildFaqSchema(CONTRACTING_FAQS),
+      ],
+    }),
   component: GeneralContractingHandymanPage,
 });
 
@@ -385,26 +408,26 @@ const CONTRACTING_PORTFOLIO = [
   },
 ];
 
-/* ── Northern NJ Service Towns ── */
+/* ── Central & Monmouth County NJ Service Towns ── */
 const TOWNS = [
   "Cliffwood (HQ)",
-  "Clifton",
-  "Passaic",
-  "Paterson",
-  "Hackensack",
-  "Elmwood Park",
-  "Lodi",
-  "Saddle Brook",
-  "Paramus",
-  "Wayne",
-  "Ridgewood",
-  "Glen Rock",
-  "Fair Lawn",
-  "Allendale",
-  "Wyckoff",
-  "Bergen County",
-  "Passaic County",
-  "Essex County",
+  "Aberdeen",
+  "Matawan",
+  "Old Bridge",
+  "Hazlet",
+  "Holmdel",
+  "Middletown",
+  "Keyport",
+  "Marlboro",
+  "Sayreville",
+  "South Amboy",
+  "Red Bank",
+  "Freehold",
+  "Woodbridge",
+  "Edison",
+  "Monmouth County",
+  "Middlesex County",
+  "40-Mile NJ Radius",
 ];
 
 /* ── 10 FAQs ── */
@@ -439,7 +462,7 @@ const CONTRACTING_FAQS = [
   },
   {
     q: "Do you work on commercial properties?",
-    a: "Yes! We provide comprehensive general contracting and handyman maintenance services for retail stores, corporate offices, medical suites, and restaurants across Northern New Jersey.",
+    a: "Yes! We provide comprehensive general contracting and handyman maintenance services for retail stores, corporate offices, medical suites, and restaurants across Monmouth & Middlesex County, NJ.",
   },
   {
     q: "Do you speak Spanish?",
@@ -501,7 +524,7 @@ function GeneralContractingHandymanPage() {
 
                 {/* Main Headline */}
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.08]">
-                  Expert <span className="text-[#E56E1A]">General Contracting</span> &amp; Handyman
+                  Licensed <span className="text-[#E56E1A]">General Contractor</span> in Cliffwood &amp; NJ
                 </h1>
 
                 {/* Sub-headline */}
@@ -545,7 +568,7 @@ function GeneralContractingHandymanPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
-                    <span className="text-xs font-bold text-slate-800">4.9/5 Star Rating</span>
+                    <span className="text-xs font-bold text-slate-800">Est. 2009 • Family-Owned</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-[#E56E1A] shrink-0" />
@@ -562,7 +585,7 @@ function GeneralContractingHandymanPage() {
                     src={interiorHeroImg}
                     alt="Master general contractor and handyman team at work in Cliffwood, NJ"
                     className="w-full h-[400px] sm:h-[460px] object-cover"
-                  />
+                  fetchPriority="high" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   
                   {/* Floating Trust Card Overlay */}
@@ -597,9 +620,9 @@ function GeneralContractingHandymanPage() {
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-100">
                   <img
                     src={livingRenovationImg}
-                    alt="Whole home interior renovation in Northern NJ"
+                    alt="Whole home interior renovation in Central & Monmouth County NJ"
                     className="w-full h-80 object-cover"
-                  />
+                  loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-bold">
                     Turnkey Carpentry, Drywall, Plumbing, Electrical &amp; Paint
@@ -632,13 +655,13 @@ function GeneralContractingHandymanPage() {
 
                 <div className="space-y-4 text-base text-slate-600 leading-relaxed">
                   <p>
-                    "Finding a reliable contractor who can handle everything from a leaky faucet to a complete home renovation can be challenging. At <strong className="text-slate-900 font-semibold">{BUSINESS.name}</strong>, we make it simple. As a full-service general contractor and handyman, we are your one trusted partner for all your home improvement and repair needs.
+                    Finding a reliable contractor who can handle everything from a leaky faucet to a complete home renovation can be challenging. At <strong className="text-slate-900 font-semibold">{BUSINESS.name}</strong>, we make it simple. As a full-service general contractor and handyman, we are your one trusted partner for all your home improvement and repair needs.
                   </p>
                   <p>
                     As a family-owned business with over 15 years of hands-on experience, we understand that every project—big or small—deserves professional attention. Our team is skilled in a wide range of trades, including carpentry, plumbing, electrical, drywall, painting, and more. Whether you need emergency repairs, routine maintenance, or a complex renovation, we have the expertise to get the job done right. We serve both residential and commercial clients across Cliffwood, NJ, and a 40-mile radius.
                   </p>
                   <p className="font-medium text-slate-800 bg-orange-50/60 p-4 rounded-2xl border-l-4 border-[#E56E1A]">
-                    Fully licensed, insured, and bonded, we stand behind every project with a commitment to quality, transparency, and customer satisfaction."
+                    Fully licensed, insured, and bonded, we stand behind every project with a commitment to quality, transparency, and customer satisfaction.
                   </p>
                 </div>
 
@@ -647,28 +670,28 @@ function GeneralContractingHandymanPage() {
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">All Trades Under One Roof</h4>
+                      <h3 className="text-xs font-bold text-slate-900">All Trades Under One Roof</h3>
                       <p className="text-[11px] text-slate-500">Plumbing, electric, framing, drywall &amp; tile</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">No Job Too Small or Too Big</h4>
+                      <h3 className="text-xs font-bold text-slate-900">No Job Too Small or Too Big</h3>
                       <p className="text-[11px] text-slate-500">From faucet swaps to new custom homes</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Direct Owner Accountability</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Direct Owner Accountability</h3>
                       <p className="text-[11px] text-slate-500">Luan Meziu ensures quality on every site</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h3>
                       <p className="text-[11px] text-slate-500">Hablamos español con total fluidez</p>
                     </div>
                   </div>
@@ -958,7 +981,7 @@ function GeneralContractingHandymanPage() {
                       src={proj.image}
                       alt={proj.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    loading="lazy" decoding="async" />
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-black uppercase tracking-wide text-slate-900 shadow-sm">
                       {proj.category}
                     </div>
@@ -997,7 +1020,7 @@ function GeneralContractingHandymanPage() {
             
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-950">
-                Serving Northern New Jersey
+                Serving Monmouth & Middlesex County, NJ
               </h2>
               <p className="text-sm text-slate-600">
                 We provide expert general contracting and handyman services within a 40-mile radius of Cliffwood, NJ, including:
@@ -1116,12 +1139,13 @@ function GeneralContractingHandymanPage() {
             {/* Reassurance Footer Quote */}
             <div className="pt-6 border-t border-white/20 max-w-3xl mx-auto">
               <p className="text-xs sm:text-sm text-white/85 italic leading-relaxed">
-                "{BUSINESS.name} is a family-owned, licensed, and insured general contractor and handyman serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the smallest repair to the largest construction project."
-              </p>
+                "{BUSINESS.name} is a family-owned, licensed, and insured general contractor and handyman serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the smallest repair to the largest construction project.
+                  </p>
             </div>
 
           </div>
         </section>
+        <ServiceCrossLinks serviceKey="general-contracting" />
       </main>
 
       {/* ── LIGHTBOX MODAL ── */}
@@ -1146,7 +1170,7 @@ function GeneralContractingHandymanPage() {
               src={selectedImage.src}
               alt={selectedImage.title}
               className="w-full max-h-[75vh] object-contain rounded-2xl bg-slate-100"
-            />
+            loading="lazy" decoding="async" />
 
             <div className="p-4 flex items-center justify-between">
               <div>

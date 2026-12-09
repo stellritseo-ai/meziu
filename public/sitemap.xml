@@ -1,6 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc><priority>1.0</priority></url>
-  <url><loc>/privacy</loc><priority>0.3</priority></url>
-  <url><loc>/terms</loc><priority>0.3</priority></url>
+  <!-- Core Pages -->
+  <url><loc>https://www.meziuconstructionllc.com/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/about</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/projects</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/reviews</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/free-estimate</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/contact</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Service Pages -->
+  <url><loc>https://www.meziuconstructionllc.com/services/masonry</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/concrete</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/kitchen</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/bathroom</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/pavers</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/home-remodeling</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/stonework</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/home-additions</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/general-contracting</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/services/commercial-construction</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+
+  <!-- Service Area & Local NJ City Landing Pages -->
+  <url><loc>https://www.meziuconstructionllc.com/service-areas</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/cliffwood-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/aberdeen-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/matawan-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/old-bridge-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/hazlet-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/holmdel-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/middletown-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/keyport-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/monmouth-county-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/locations/middlesex-county-nj</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Comparative Guides & Construction Resources -->
+  <url><loc>https://www.meziuconstructionllc.com/guides</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/concrete-driveway-vs-asphalt-driveway</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/pavers-vs-stamped-concrete-patio</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/concrete-patio-vs-paver-patio</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/brick-masonry-vs-stone-masonry</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/retaining-wall-blocks-vs-poured-concrete</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/kitchen-remodeling-vs-kitchen-renovation</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/bathroom-remodel-vs-bathroom-renovation</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/concrete-driveway-repair-vs-full-replacement</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/home-addition-vs-moving-to-a-new-home</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/natural-stone-vs-manufactured-stone-veneer</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/concrete-steps-vs-stone-steps</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/interlocking-pavers-vs-traditional-concrete</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/custom-patio-vs-standard-concrete-patio</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/concrete-foundation-vs-alternative-foundation-systems</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/guides/full-home-renovation-vs-partial-home-renovation</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+
+  <!-- Legal -->
+  <url><loc>https://www.meziuconstructionllc.com/privacy</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.meziuconstructionllc.com/terms</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

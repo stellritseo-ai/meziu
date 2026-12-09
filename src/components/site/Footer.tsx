@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import logo from "@/assets/logo.png";
-import { BUSINESS, NAV } from "@/lib/site";
+import { BUSINESS, LOCATION_LINKS, NAV } from "@/lib/site";
 
 // Reliable SVG Social Icons
 const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -85,18 +85,22 @@ export function Footer() {
               Built with experience. Driven by quality. Family-owned master contractor serving Cliffwood, NJ and surrounding New Jersey communities since 2009.
             </p>
 
-            {/* Social Links Row */}
-            <div className="flex items-center gap-2.5 pt-1">
-              {SOCIALS.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-primary/20 hover:border-primary/40 flex items-center justify-center transition-all duration-300"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
+            {/* Direct Service Areas & Guides Links */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Link
+                to="/service-areas"
+                className="inline-flex items-center gap-1.5 bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/40 rounded-full px-3 py-1 text-[11px] font-bold text-slate-200 transition-colors"
+              >
+                <span>NJ Service Areas</span>
+                <ArrowRight className="w-3 h-3 text-primary" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/guides"
+                className="inline-flex items-center gap-1.5 bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/40 rounded-full px-3 py-1 text-[11px] font-bold text-slate-200 transition-colors"
+              >
+                <span>Comparison Guides</span>
+                <ArrowRight className="w-3 h-3 text-primary" aria-hidden="true" />
+              </Link>
             </div>
 
             {/* Trust Badges */}
@@ -229,16 +233,35 @@ export function Footer() {
               {/* Hours Box */}
               <div className="mt-3 p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
                 <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase text-amber-400 tracking-wider">
-                  <Clock className="w-3 h-3" />
+                  <Clock className="w-3 h-3" aria-hidden="true" />
                   <span>{BUSINESS.hours}</span>
                 </div>
                 <p className="text-[11px] text-slate-400 font-medium leading-snug">
-                  40-Mile Service Coverage radius across Bergen, Passaic &amp; Essex Counties.
+                  Serving Cliffwood, Monmouth County, Middlesex County &amp; a 40-mile New Jersey radius.
                 </p>
               </div>
             </div>
           </div>
 
+        </div>
+
+        {/* Local NJ Service Area Links Strip */}
+        <div className="py-6 border-b border-white/10">
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span className="font-black uppercase tracking-wider text-primary mr-2">
+              Service Areas:
+            </span>
+            {LOCATION_LINKS.map((loc) => (
+              <Link
+                key={loc.slug}
+                to="/locations/$slug"
+                params={{ slug: loc.slug }}
+                className="rounded-full bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/40 px-3 py-1 font-semibold text-slate-300 hover:text-white transition-colors"
+              >
+                {loc.name}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Copy & Legal Row */}

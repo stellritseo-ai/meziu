@@ -14,6 +14,7 @@ import {
 import { BUSINESS } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { sendZohoEmail } from "@/lib/email";
+import { trackEvent } from "@/lib/analytics";
 
 export function Contact() {
   const [submitting, setSubmitting] = useState(false);
@@ -51,6 +52,8 @@ export function Contact() {
           },
         },
       });
+      trackEvent("estimate_form_submit", { service_type: service, form_location: "homepage" });
+      form.reset();
       setSubmitted(true);
     } catch (err) {
       console.error("Zoho Email Error:", err);

@@ -40,6 +40,8 @@ import {
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
+import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
+import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
 // Authentic project assets
 import additionHeroImg from "@/assets/addition.jpg";
@@ -55,6 +57,27 @@ import finishedLivingImg from "@/assets/gallery/471820344_899268765610000_527576
 import stoneStepsAdditionImg from "@/assets/gallery/471993762_901602662043277_5877206412694686898_n.jpg";
 
 export const Route = createFileRoute("/services/home-additions")({
+  head: () =>
+    buildPageHead({
+      title: "Home Addition Contractor in Cliffwood & Central NJ | MEZIU CONSTRUCTION",
+      description: "Licensed home addition contractor in Cliffwood, Monmouth & Middlesex County, NJ. Room expansions, second-story additions, primary suites & garage additions. Free estimates.",
+      path: "/services/home-additions",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/#services" },
+        { name: "Home Additions", path: "/services/home-additions" },
+      ],
+      schemas: [
+        buildServiceSchema({
+          name: "Home Addition Contracting in Cliffwood & NJ",
+          serviceType: "Home Additions",
+          description: "Licensed home addition contractor in Cliffwood, Monmouth & Middlesex County, NJ. Room expansions, second-story additions, primary suites & garage additions. Free estimates.",
+          path: "/services/home-additions",
+          offers: ["Room Additions & Living Space Expansions","Second-Story Home Additions","Primary Suite & In-Law Suite Additions","Kitchen Bump-Outs & Sunrooms","Foundation, Framing & Finish Coordination"],
+        }),
+        buildFaqSchema(ADDITIONS_FAQS),
+      ],
+    }),
   component: HomeAdditionsPage,
 });
 
@@ -92,7 +115,7 @@ const ADDITION_SERVICES_DATA = [
       { name: "Architectural Exterior Cohesion", detail: "Matching existing siding, trim casing, roof pitch, and architectural shingles." },
     ],
     image: exteriorAdditionImg,
-    alt: "Two-story home addition with full framing and roof integration in Northern NJ",
+    alt: "Two-story home addition with full framing and roof integration in Central & Monmouth County NJ",
   },
   {
     id: "sunrooms-three-season-rooms",
@@ -398,26 +421,26 @@ const ADDITIONS_PORTFOLIO = [
   },
 ];
 
-/* ── Northern NJ Service Towns ── */
+/* ── Central & Monmouth County NJ Service Towns ── */
 const TOWNS = [
   "Cliffwood (HQ)",
-  "Clifton",
-  "Passaic",
-  "Paterson",
-  "Hackensack",
-  "Elmwood Park",
-  "Lodi",
-  "Saddle Brook",
-  "Paramus",
-  "Wayne",
-  "Ridgewood",
-  "Glen Rock",
-  "Fair Lawn",
-  "Allendale",
-  "Wyckoff",
-  "Bergen County",
-  "Passaic County",
-  "Essex County",
+  "Aberdeen",
+  "Matawan",
+  "Old Bridge",
+  "Hazlet",
+  "Holmdel",
+  "Middletown",
+  "Keyport",
+  "Marlboro",
+  "Sayreville",
+  "South Amboy",
+  "Red Bank",
+  "Freehold",
+  "Woodbridge",
+  "Edison",
+  "Monmouth County",
+  "Middlesex County",
+  "40-Mile NJ Radius",
 ];
 
 /* ── 10 Home Addition FAQs ── */
@@ -452,7 +475,7 @@ const ADDITIONS_FAQS = [
   },
   {
     q: "Do you work on commercial building additions?",
-    a: "Yes! We provide commercial addition services for office buildings, retail storefronts, restaurants, and medical suites across Northern New Jersey, accommodating after-hours work to minimize business downtime.",
+    a: "Yes! We provide commercial addition services for office buildings, retail storefronts, restaurants, and medical suites across Monmouth & Middlesex County, NJ, accommodating after-hours work to minimize business downtime.",
   },
   {
     q: "Do you offer emergency services?",
@@ -514,7 +537,7 @@ function HomeAdditionsPage() {
 
                 {/* Main Headline */}
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.08]">
-                  Expert <span className="text-[#E56E1A]">Home Additions</span>
+                  Home Addition Contractor in <span className="text-[#E56E1A]">Cliffwood &amp; Central NJ</span>
                 </h1>
 
                 {/* Sub-headline */}
@@ -558,7 +581,7 @@ function HomeAdditionsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
-                    <span className="text-xs font-bold text-slate-800">4.9/5 Star Rating</span>
+                    <span className="text-xs font-bold text-slate-800">Est. 2009 • Family-Owned</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-[#E56E1A] shrink-0" />
@@ -573,9 +596,9 @@ function HomeAdditionsPage() {
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100 group">
                   <img
                     src={additionHeroImg}
-                    alt="Custom structural home addition in Northern New Jersey"
+                    alt="Custom structural home addition in Monmouth & Middlesex County, NJ"
                     className="w-full h-[420px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  fetchPriority="high" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   
                   {/* Floating Trust Card Overlay */}
@@ -610,9 +633,9 @@ function HomeAdditionsPage() {
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-100">
                   <img
                     src={exteriorAdditionImg}
-                    alt="Two-story structural framing addition in Northern NJ"
+                    alt="Two-story structural framing addition in Central & Monmouth County NJ"
                     className="w-full h-80 object-cover"
-                  />
+                  loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-bold">
                     Turnkey Structural Framing, Permitting &amp; Finishing
@@ -645,13 +668,13 @@ function HomeAdditionsPage() {
 
                 <div className="space-y-4 text-base text-slate-600 leading-relaxed">
                   <p>
-                    "Your home should grow with you. Whether your family is expanding, you need a home office, or you simply want more living space, a home addition is an investment that enhances both your lifestyle and your property value.
+                    Your home should grow with you. Whether your family is expanding, you need a home office, or you simply want more living space, a home addition is an investment that enhances both your lifestyle and your property value.
                   </p>
                   <p>
                     At <strong className="text-slate-900 font-semibold">{BUSINESS.name}</strong>, we understand that adding to your home is a significant decision. As a family-owned business with over 15 years of hands-on experience, we specialize in custom home additions that are designed to match your existing home's architecture while providing the functionality you need. From design and permitting to construction and finishing, our experienced team handles every aspect of the project. We serve both residential and commercial clients across Cliffwood, NJ, and a 40-mile radius.
                   </p>
                   <p className="font-medium text-slate-800 bg-orange-50/60 p-4 rounded-2xl border-l-4 border-[#E56E1A]">
-                    Fully licensed, insured, and bonded, we stand behind every project with a commitment to quality, transparency, and customer satisfaction."
+                    Fully licensed, insured, and bonded, we stand behind every project with a commitment to quality, transparency, and customer satisfaction.
                   </p>
                 </div>
 
@@ -660,28 +683,28 @@ function HomeAdditionsPage() {
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Structural Engineering &amp; Plans</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Structural Engineering &amp; Plans</h3>
                       <p className="text-[11px] text-slate-500">Engineered load-bearing calculations &amp; LVL beams</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Complete Permitting &amp; Inspections</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Complete Permitting &amp; Inspections</h3>
                       <p className="text-[11px] text-slate-500">We manage all town building department approvals</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Seamless Architectural Match</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Seamless Architectural Match</h3>
                       <p className="text-[11px] text-slate-500">Exterior rooflines, siding, and interior trims</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h3>
                       <p className="text-[11px] text-slate-500">Hablamos español con total fluidez</p>
                     </div>
                   </div>
@@ -782,14 +805,14 @@ function HomeAdditionsPage() {
                       {/* Left/Right Image */}
                       <div className={cn("lg:col-span-5", isEven ? "lg:order-1" : "lg:order-2")}>
                         <div
-                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Northern NJ" })}
+                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Central & Monmouth County NJ" })}
                           className="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-100 group cursor-pointer"
                         >
                           <img
                             src={svc.image}
                             alt={svc.alt}
                             className="w-full h-72 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
-                          />
+                          loading="lazy" decoding="async" />
                           <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-slate-900 text-xs font-bold shadow-lg">
                               <ZoomIn className="w-3.5 h-3.5 text-[#E56E1A]" />
@@ -944,7 +967,7 @@ function HomeAdditionsPage() {
                       src={proj.image}
                       alt={proj.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    loading="lazy" decoding="async" />
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-black uppercase tracking-wide text-slate-900 shadow-sm">
                       {proj.category}
                     </div>
@@ -983,7 +1006,7 @@ function HomeAdditionsPage() {
             
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-950">
-                Serving Northern New Jersey
+                Serving Monmouth & Middlesex County, NJ
               </h2>
               <p className="text-sm text-slate-600">
                 We provide expert home addition and expansion services within a 40-mile radius of Cliffwood, NJ, including:
@@ -1102,12 +1125,13 @@ function HomeAdditionsPage() {
             {/* Reassurance Footer Quote */}
             <div className="pt-6 border-t border-white/20 max-w-3xl mx-auto">
               <p className="text-xs sm:text-sm text-white/85 italic leading-relaxed">
-                "{BUSINESS.name} is a family-owned, licensed, and insured home addition contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first design to the final finishing touch."
-              </p>
+                "{BUSINESS.name} is a family-owned, licensed, and insured home addition contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first design to the final finishing touch.
+                  </p>
             </div>
 
           </div>
         </section>
+        <ServiceCrossLinks serviceKey="home-additions" />
       </main>
 
       {/* ── LIGHTBOX MODAL ── */}
@@ -1132,7 +1156,7 @@ function HomeAdditionsPage() {
               src={selectedImage.src}
               alt={selectedImage.title}
               className="w-full max-h-[75vh] object-contain rounded-2xl bg-slate-100"
-            />
+            loading="lazy" decoding="async" />
 
             <div className="p-4 flex items-center justify-between">
               <div>

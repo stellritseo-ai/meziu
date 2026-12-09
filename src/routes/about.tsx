@@ -25,6 +25,7 @@ import {
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
+import { buildGeneralContractorEntity, buildPageHead, SITE_URL } from "@/lib/seo";
 
 // Existing authentic assets
 import aboutImg from "@/assets/about.jpg";
@@ -32,75 +33,32 @@ import heroImg from "@/assets/hero.jpg";
 import masonryImg from "@/assets/masonry.jpg";
 import stoneworkImg from "@/assets/stonework.jpg";
 
-const TITLE = "About Us | MEZIU CONSTRUCTION LLC — General Contractor Cliffwood, NJ";
+const TITLE = "About MEZIU CONSTRUCTION LLC | General Contractor Cliffwood, NJ";
 const DESCRIPTION =
-  "Learn about MEZIU CONSTRUCTION LLC, a family-owned, licensed, and insured general contractor serving Cliffwood, NJ, and beyond since 2009. Get a free estimate today.";
+  "Meet Luan Meziu and MEZIU CONSTRUCTION LLC — a family-owned, licensed, insured, and bonded general contractor serving Cliffwood, Monmouth County & Middlesex County, NJ since 2009.";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/about" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/about" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/about",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "About Us", path: "/about" },
+      ],
+      schemas: [
+        {
           "@context": "https://schema.org",
           "@type": "AboutPage",
+          "@id": `${SITE_URL}/about#webpage`,
+          url: `${SITE_URL}/about`,
           name: "About MEZIU CONSTRUCTION LLC",
           description: DESCRIPTION,
-          mainEntity: {
-            "@type": "GeneralContractor",
-            name: "MEZIU CONSTRUCTION LLC",
-            founder: {
-              "@type": "Person",
-              name: "Luan Meziu",
-              jobTitle: "Owner & Master Contractor",
-              knowsLanguage: ["English", "Spanish"],
-            },
-            foundingDate: "2009-01-09",
-            telephone: "+1-201-844-2427",
-            email: "meziullc@gmail.com",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Cliffwood",
-              addressRegion: "NJ",
-              addressCountry: "US",
-            },
-            areaServed: [
-              "Cliffwood",
-              "Clifton",
-              "Passaic",
-              "Paterson",
-              "Hackensack",
-              "Elmwood Park",
-              "Lodi",
-              "Saddle Brook",
-              "Paramus",
-              "Wayne",
-              "Bergen County",
-              "Passaic County",
-              "Essex County",
-            ],
-            openingHoursSpecification: {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-              opens: "07:00",
-              closes: "18:00",
-            },
-            knowsLanguage: ["en", "es"],
-          },
-        }),
-      },
-    ],
-  }),
+          mainEntity: buildGeneralContractorEntity(),
+        },
+      ],
+    }),
   component: AboutPage,
 });
 
@@ -229,21 +187,21 @@ const CERTIFICATIONS = [
 /* ── Service Areas ── */
 const TOWNS = [
   { name: "Cliffwood", county: "Monmouth County (HQ)", primary: true },
-  { name: "Clifton", county: "Passaic County", primary: true },
-  { name: "Passaic", county: "Passaic County", primary: true },
-  { name: "Paterson", county: "Passaic County", primary: true },
-  { name: "Hackensack", county: "Bergen County", primary: true },
-  { name: "Elmwood Park", county: "Bergen County", primary: true },
-  { name: "Lodi", county: "Bergen County", primary: true },
-  { name: "Saddle Brook", county: "Bergen County", primary: true },
-  { name: "Paramus", county: "Bergen County", primary: true },
-  { name: "Wayne", county: "Passaic County", primary: true },
-  { name: "Nutley", county: "Essex County", primary: false },
-  { name: "Montclair", county: "Essex County", primary: false },
-  { name: "Fair Lawn", county: "Bergen County", primary: false },
-  { name: "Rutherford", county: "Bergen County", primary: false },
-  { name: "Fort Lee", county: "Bergen County", primary: false },
-  { name: "Teaneck", county: "Bergen County", primary: false },
+  { name: "Aberdeen", county: "Monmouth County", primary: true },
+  { name: "Matawan", county: "Monmouth County", primary: true },
+  { name: "Old Bridge", county: "Middlesex County", primary: true },
+  { name: "Hazlet", county: "Monmouth County", primary: true },
+  { name: "Holmdel", county: "Monmouth County", primary: true },
+  { name: "Middletown", county: "Monmouth County", primary: true },
+  { name: "Keyport", county: "Monmouth County", primary: true },
+  { name: "Monmouth County", county: "Primary Service County", primary: true },
+  { name: "Middlesex County", county: "Primary Service County", primary: true },
+  { name: "Marlboro", county: "Monmouth County", primary: false },
+  { name: "Sayreville", county: "Middlesex County", primary: false },
+  { name: "South Amboy", county: "Middlesex County", primary: false },
+  { name: "Red Bank", county: "Monmouth County", primary: false },
+  { name: "Woodbridge", county: "Middlesex County", primary: false },
+  { name: "Edison", county: "Middlesex County", primary: false },
 ];
 
 function AboutPage() {
@@ -304,7 +262,7 @@ function AboutPage() {
                   </a>
 
                   <a
-                    href={`tel:${BUSINESS.phone}`}
+                    href={BUSINESS.phoneHref}
                     className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#E56E1A] to-[#F17B24] px-7 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-orange-500/25 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                   >
                     <Phone className="w-4 h-4 fill-current" />
@@ -415,8 +373,8 @@ function AboutPage() {
                     With years of hands-on experience dating back to 2011, Luan has cultivated a team
                     of dedicated professionals who share his commitment to craftsmanship and
                     integrity. We are proud to be a local business that has become a trusted name in
-                    residential and commercial construction across Bergen, Passaic, and Essex
-                    Counties.
+                    residential and commercial construction across Cliffwood, Monmouth County,
+                    Middlesex County, and surrounding New Jersey communities.
                   </p>
 
                   <p className="text-slate-900 font-medium">
@@ -602,7 +560,7 @@ function AboutPage() {
                 {/* Direct Contact Button */}
                 <div className="pt-3 flex flex-wrap items-center gap-4">
                   <a
-                    href={`tel:${BUSINESS.phone}`}
+                    href={BUSINESS.phoneHref}
                     className="inline-flex h-12 items-center gap-2.5 rounded-full bg-gradient-to-r from-[#E56E1A] to-[#F17B24] px-7 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-orange-500/25 hover:scale-105 transition-transform cursor-pointer"
                   >
                     <Phone className="w-4 h-4 fill-current" />
@@ -695,7 +653,7 @@ function AboutPage() {
                 <div className="pt-6 border-t border-white/20 flex items-center justify-between">
                   <span className="text-xs font-bold text-amber-200">Cliffwood, NJ</span>
                   <a
-                    href={`tel:${BUSINESS.phone}`}
+                    href={BUSINESS.phoneHref}
                     className="inline-flex items-center gap-1.5 text-xs font-black uppercase text-white hover:text-amber-200 transition-colors cursor-pointer"
                   >
                     <span>Talk to Luan</span>
@@ -833,7 +791,7 @@ function AboutPage() {
 
                 <div className="pt-2 flex items-center gap-4">
                   <a
-                    href={`tel:${BUSINESS.phone}`}
+                    href={BUSINESS.phoneHref}
                     className="inline-flex h-12 items-center gap-2 rounded-full bg-[#E56E1A] px-7 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-orange-500/25 hover:bg-[#d46215] transition-all cursor-pointer"
                   >
                     <Phone className="w-4 h-4 fill-current" />
@@ -1021,7 +979,7 @@ function AboutPage() {
                     <span className="text-[11px] text-slate-500 font-medium">Founder &amp; Owner</span>
                   </div>
                   <a
-                    href={`tel:${BUSINESS.phone}`}
+                    href={BUSINESS.phoneHref}
                     className="inline-flex items-center gap-2 rounded-full bg-[#E56E1A] px-5 py-2.5 text-xs font-black uppercase text-white hover:bg-[#d46215] transition-all cursor-pointer shadow-md"
                   >
                     <span>Request Estimate</span>
@@ -1087,7 +1045,7 @@ function AboutPage() {
               </p>
               <div className="pt-2">
                 <a
-                  href={`tel:${BUSINESS.phone}`}
+                  href={BUSINESS.phoneHref}
                   className="inline-flex items-center gap-2 text-xs font-bold text-slate-900 hover:text-[#E56E1A] transition-colors cursor-pointer"
                 >
                   <span>Check Availability for Your Location</span>
@@ -1126,7 +1084,7 @@ function AboutPage() {
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               {/* Primary Call Estimate Button */}
               <a
-                href={`tel:${BUSINESS.phone}`}
+                href={BUSINESS.phoneHref}
                 className="inline-flex h-13 items-center justify-center gap-3 rounded-full bg-slate-950 px-8 sm:px-9 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-2xl transition-all duration-300 hover:bg-slate-900 hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-[#E56E1A] fill-current" />

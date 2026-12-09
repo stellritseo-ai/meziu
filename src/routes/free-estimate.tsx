@@ -34,6 +34,8 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
 import { sendZohoEmail } from "@/lib/email";
+import { trackEvent } from "@/lib/analytics";
+import { buildGeneralContractorEntity, buildPageHead, SITE_URL } from "@/lib/seo";
 
 // Existing authentic image assets
 import aboutImg from "@/assets/about.jpg";
@@ -42,44 +44,30 @@ import paversImg from "@/assets/pavers.jpg";
 import kitchenImg from "@/assets/kitchen.jpg";
 import heroImg from "@/assets/hero.jpg";
 
-const TITLE = "Get a Free On-Site Estimate | MEZIU CONSTRUCTION LLC — Cliffwood, NJ";
+const TITLE = "Free Construction Estimate in Cliffwood, NJ | MEZIU CONSTRUCTION LLC";
 const DESCRIPTION =
-  "Get a free, no-obligation on-site estimate from MEZIU CONSTRUCTION LLC. Professional masonry, concrete, kitchen, bathroom, and remodeling services in Cliffwood, NJ, and beyond. Call (201) 844-2427 today.";
+  "Request a free on-site construction, masonry, concrete, paver, or remodeling estimate in Cliffwood, Monmouth County & Middlesex County, NJ. Call (201) 844-2427.";
 
 export const Route = createFileRoute("/free-estimate")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/free-estimate" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/free-estimate" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/free-estimate",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Free Estimate", path: "/free-estimate" },
+      ],
+      schemas: [
+        {
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "MEZIU CONSTRUCTION LLC - Free Estimate",
+          "@id": `${SITE_URL}/free-estimate#webpage`,
+          url: `${SITE_URL}/free-estimate`,
+          name: "MEZIU CONSTRUCTION LLC — Free On-Site Estimate",
           description: DESCRIPTION,
           mainEntity: {
-            "@type": "GeneralContractor",
-            name: "MEZIU CONSTRUCTION LLC",
-            telephone: "+1-201-844-2427",
-            email: "meziullc@gmail.com",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Cliffwood",
-              addressLocality: "Cliffwood",
-              addressRegion: "NJ",
-              addressCountry: "US",
-            },
-            openingHours: "Mo-Fr 07:00-18:00",
-            priceRange: "$$",
+            ...buildGeneralContractorEntity(),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Free On-Site Estimate Services",
@@ -96,10 +84,9 @@ export const Route = createFileRoute("/free-estimate")({
               ],
             },
           },
-        }),
-      },
-    ],
-  }),
+        },
+      ],
+    }),
   component: FreeEstimatePage,
 });
 
@@ -297,7 +284,8 @@ function FreeEstimatePage() {
     const phone = String(data.get("phone") || "");
     const streetAddress = String(data.get("streetAddress") || "");
     const city = String(data.get("city") || "");
-    const scope = String(data.get("scope") || "");
+    const zipCode = String(data.get("zipCode") || "");
+    const scope = String(data.get("details") || data.get("scope") || "");
 
     try {
       await sendZohoEmail({
@@ -312,16 +300,19 @@ function FreeEstimatePage() {
             "Email Address": email,
             "Street Address": streetAddress || "Not provided",
             "City/Town": city || "Cliffwood area",
+            "ZIP Code": zipCode || "Not provided",
             "Service Needed": selectedService,
             "Property Type": propertyType,
             "Target Timeline": timeline,
             "Estimated Budget": budget,
             "Referral Source": hearAbout,
-            "Project Scope / Description": scope,
+            "Project Scope / Description": scope || "Not provided",
             "Submitted At": new Date().toLocaleString("en-US", { timeZone: "America/New_York" }) + " EST",
           },
         },
       });
+      trackEvent("estimate_form_submit", { service_type: selectedService, property_type: propertyType });
+      form.reset();
       setSubmitted(true);
     } catch (err) {
       console.error("Zoho Email Error:", err);
@@ -392,7 +383,7 @@ function FreeEstimatePage() {
                   </a>
 
                   <a
-                    href={`tel:${BUSINESS.phone}`}
+                    href={BUSINESS.phoneHref}
                     className="inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-white border border-slate-300 px-7 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800 hover:bg-slate-50 shadow-sm transition-all cursor-pointer"
                   >
                     <Phone className="w-4 h-4 text-[#E56E1A] fill-current" />
@@ -514,7 +505,7 @@ function FreeEstimatePage() {
                 </div>
 
                 <a
-                  href={`tel:${BUSINESS.phone}`}
+                  href={BUSINESS.phoneHref}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E56E1A] py-3 text-xs font-black uppercase tracking-wider text-white hover:bg-[#d46215] transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 fill-current" />
@@ -933,7 +924,7 @@ function FreeEstimatePage() {
 
                 <div className="pt-2">
                   <a
-                    href={`tel:${BUSINESS.phone}`}
+                    href={BUSINESS.phoneHref}
                     className="inline-flex h-12 items-center gap-2 rounded-full bg-[#E56E1A] px-7 text-xs font-black uppercase tracking-wider text-white shadow-md hover:bg-[#d46215] transition-all cursor-pointer"
                   >
                     <Phone className="w-3.5 h-3.5 fill-current" />
@@ -951,7 +942,7 @@ function FreeEstimatePage() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold uppercase text-slate-400">Direct Phone</span>
-                    <a href={`tel:${BUSINESS.phone}`} className="text-xs font-black text-slate-950 block hover:text-[#E56E1A]">
+                    <a href={BUSINESS.phoneHref} className="text-xs font-black text-slate-950 block hover:text-[#E56E1A]">
                       {BUSINESS.phone}
                     </a>
                   </div>
@@ -1224,7 +1215,7 @@ function FreeEstimatePage() {
               </a>
 
               <a
-                href={`tel:${BUSINESS.phone}`}
+                href={BUSINESS.phoneHref}
                 className="inline-flex h-13 items-center justify-center gap-3 rounded-full bg-slate-950 px-8 sm:px-9 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-2xl transition-all duration-300 hover:bg-slate-900 hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-[#E56E1A] fill-current" />

@@ -40,6 +40,8 @@ import {
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
+import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
+import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
 // Authentic project assets
 import renovationHeroImg from "@/assets/renovation.jpg";
@@ -57,6 +59,27 @@ import exteriorImg from "@/assets/gallery/481974317_653489327184986_410799286607
 import atticImg from "@/assets/gallery/471821741_899268768943333_293806620655011432_n.jpg";
 
 export const Route = createFileRoute("/services/home-remodeling")({
+  head: () =>
+    buildPageHead({
+      title: "Home Remodeling & Renovation Contractor NJ | MEZIU CONSTRUCTION LLC",
+      description: "Whole-home remodeling, interior renovations & basement finishing in Cliffwood, Monmouth & Middlesex County, NJ. Licensed family-owned contractor since 2009. Free estimates.",
+      path: "/services/home-remodeling",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/#services" },
+        { name: "Home Remodeling & Renovation", path: "/services/home-remodeling" },
+      ],
+      schemas: [
+        buildServiceSchema({
+          name: "Home Remodeling & Renovation in NJ",
+          serviceType: "Home Remodeling",
+          description: "Whole-home remodeling, interior renovations & basement finishing in Cliffwood, Monmouth & Middlesex County, NJ. Licensed family-owned contractor since 2009. Free estimates.",
+          path: "/services/home-remodeling",
+          offers: ["Whole-House Renovations","Basement Remodeling & Finishing","Open-Concept Floor Plan Conversions","Interior Framing, Drywall & Trim","Flooring & Exterior Home Updates"],
+        }),
+        buildFaqSchema(HOME_FAQS),
+      ],
+    }),
   component: HomeRemodelingPage,
 });
 
@@ -230,7 +253,7 @@ const HOME_REMODELING_SERVICES_DATA = [
       { name: "Strict Schedule & Cleanliness Compliance", detail: "Phased after-hours construction to keep your business operating smoothly." },
     ],
     image: renovationHeroImg,
-    alt: "Commercial office and retail interior renovation in Northern NJ",
+    alt: "Commercial office and retail interior renovation in Central & Monmouth County NJ",
   },
 ];
 
@@ -378,26 +401,26 @@ const HOME_PORTFOLIO = [
   },
 ];
 
-/* ── Northern NJ Service Towns ── */
+/* ── Central & Monmouth County NJ Service Towns ── */
 const TOWNS = [
   "Cliffwood (HQ)",
-  "Clifton",
-  "Passaic",
-  "Paterson",
-  "Hackensack",
-  "Elmwood Park",
-  "Lodi",
-  "Saddle Brook",
-  "Paramus",
-  "Wayne",
-  "Ridgewood",
-  "Glen Rock",
-  "Fair Lawn",
-  "Allendale",
-  "Wyckoff",
-  "Bergen County",
-  "Passaic County",
-  "Essex County",
+  "Aberdeen",
+  "Matawan",
+  "Old Bridge",
+  "Hazlet",
+  "Holmdel",
+  "Middletown",
+  "Keyport",
+  "Marlboro",
+  "Sayreville",
+  "South Amboy",
+  "Red Bank",
+  "Freehold",
+  "Woodbridge",
+  "Edison",
+  "Monmouth County",
+  "Middlesex County",
+  "40-Mile NJ Radius",
 ];
 
 /* ── 10 Home Remodeling FAQs ── */
@@ -432,7 +455,7 @@ const HOME_FAQS = [
   },
   {
     q: "Do you work on commercial properties?",
-    a: "Yes! We provide commercial renovation and tenant fit-out services for office buildings, retail shops, restaurants, and multi-family properties across Northern New Jersey.",
+    a: "Yes! We provide commercial renovation and tenant fit-out services for office buildings, retail shops, restaurants, and multi-family properties across Monmouth & Middlesex County, NJ.",
   },
   {
     q: "Do you offer emergency repair services?",
@@ -538,7 +561,7 @@ function HomeRemodelingPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
-                    <span className="text-xs font-bold text-slate-800">4.9/5 Star Rating</span>
+                    <span className="text-xs font-bold text-slate-800">Est. 2009 • Family-Owned</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-[#E56E1A] shrink-0" />
@@ -553,9 +576,9 @@ function HomeRemodelingPage() {
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100 group">
                   <img
                     src={renovationHeroImg}
-                    alt="Stunning whole-home interior remodel with custom finishes in Northern NJ"
+                    alt="Stunning whole-home interior remodel with custom finishes in Central & Monmouth County NJ"
                     className="w-full h-[420px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  fetchPriority="high" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   
                   {/* Floating Trust Card Overlay */}
@@ -592,7 +615,7 @@ function HomeRemodelingPage() {
                     src={wholeHomeImg}
                     alt="Open-concept home interior renovation"
                     className="w-full h-80 object-cover"
-                  />
+                  loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-bold">
                     Open-Concept Structural Wall Removal &amp; Turnkey Remodel
@@ -640,28 +663,28 @@ function HomeRemodelingPage() {
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Turnkey General Contractor</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Turnkey General Contractor</h3>
                       <p className="text-[11px] text-slate-500">Demolition, framing, plumbing, electric, and tile</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Structural Wall Removal Skill</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Structural Wall Removal Skill</h3>
                       <p className="text-[11px] text-slate-500">Engineered LVL and steel beam headers</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Direct Owner Oversight</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Direct Owner Oversight</h3>
                       <p className="text-[11px] text-slate-500">Luan Meziu on-site ensuring perfection</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h3>
                       <p className="text-[11px] text-slate-500">Hablamos español con total fluidez</p>
                     </div>
                   </div>
@@ -762,14 +785,14 @@ function HomeRemodelingPage() {
                       {/* Left/Right Image */}
                       <div className={cn("lg:col-span-5", isEven ? "lg:order-1" : "lg:order-2")}>
                         <div
-                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Northern NJ" })}
+                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Central & Monmouth County NJ" })}
                           className="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-100 group cursor-pointer"
                         >
                           <img
                             src={svc.image}
                             alt={svc.alt}
                             className="w-full h-72 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
-                          />
+                          loading="lazy" decoding="async" />
                           <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-slate-900 text-xs font-bold shadow-lg">
                               <ZoomIn className="w-3.5 h-3.5 text-[#E56E1A]" />
@@ -924,7 +947,7 @@ function HomeRemodelingPage() {
                       src={proj.image}
                       alt={proj.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    loading="lazy" decoding="async" />
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-black uppercase tracking-wide text-slate-900 shadow-sm">
                       {proj.category}
                     </div>
@@ -963,7 +986,7 @@ function HomeRemodelingPage() {
             
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-950">
-                Serving Northern New Jersey
+                Serving Monmouth & Middlesex County, NJ
               </h2>
               <p className="text-sm text-slate-600">
                 We provide expert home remodeling and renovation services within a 40-mile radius of Cliffwood, NJ, including:
@@ -1082,12 +1105,13 @@ function HomeRemodelingPage() {
             {/* Reassurance Footer Quote */}
             <div className="pt-6 border-t border-white/20 max-w-3xl mx-auto">
               <p className="text-xs sm:text-sm text-white/85 italic leading-relaxed">
-                "{BUSINESS.name} is a family-owned, licensed, and insured home remodeling contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first design to the final finishing touch."
-              </p>
+                "{BUSINESS.name} is a family-owned, licensed, and insured home remodeling contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first design to the final finishing touch.
+                  </p>
             </div>
 
           </div>
         </section>
+        <ServiceCrossLinks serviceKey="home-remodeling" />
       </main>
 
       {/* ── LIGHTBOX MODAL ── */}
@@ -1112,7 +1136,7 @@ function HomeRemodelingPage() {
               src={selectedImage.src}
               alt={selectedImage.title}
               className="w-full max-h-[75vh] object-contain rounded-2xl bg-slate-100"
-            />
+            loading="lazy" decoding="async" />
 
             <div className="p-4 flex items-center justify-between">
               <div>

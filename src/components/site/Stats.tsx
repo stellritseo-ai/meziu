@@ -23,7 +23,7 @@ export function Stats() {
 
         {/* Infinite Marquee Track */}
         <div className="flex w-full overflow-hidden py-2">
-          <div className="animate-marquee flex items-center gap-2.5 sm:gap-4 px-2 sm:px-4">
+          <div className="animate-stats-marquee flex items-center gap-2.5 sm:gap-4 px-2 sm:px-4">
             {marqueeItems.map(({ icon: Icon, value, label }, index) => (
               <div
                 key={`${label}-${index}`}
@@ -48,12 +48,12 @@ export function Stats() {
       </div>
 
       <style>{`
-        @keyframes marquee {
+        @keyframes stats-marquee {
           0%   { transform: translateX(0); }
           100% { transform: translateX(-20%); }
         }
-        .animate-marquee {
-          animation: marquee 30s linear infinite;
+        .animate-stats-marquee {
+          animation: stats-marquee 30s linear infinite;
           width: max-content;
         }
       `}</style>

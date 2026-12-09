@@ -39,76 +39,40 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
 import { sendZohoEmail } from "@/lib/email";
+import { trackEvent } from "@/lib/analytics";
+import { buildGeneralContractorEntity, buildPageHead, SITE_URL } from "@/lib/seo";
 
 // Existing authentic image assets
 import aboutImg from "@/assets/about.jpg";
 import heroImg from "@/assets/hero.jpg";
 import stoneworkImg from "@/assets/stonework.jpg";
 
-const TITLE = "Contact MEZIU CONSTRUCTION LLC | General Contractor in Cliffwood, NJ";
+const TITLE = "Contact MEZIU CONSTRUCTION LLC | General Contractor Cliffwood, NJ";
 const DESCRIPTION =
-  "Contact MEZIU CONSTRUCTION LLC for expert masonry, concrete, kitchen, bathroom, and remodeling services in Cliffwood, NJ, and surrounding New Jersey. Call (201) 844-2427 or email meziullc@gmail.com.";
+  "Contact MEZIU CONSTRUCTION LLC in Cliffwood, NJ for masonry, concrete, pavers, kitchen & bathroom remodeling, and commercial construction. Call (201) 844-2427.";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/contact" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/contact" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/contact",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Contact Us", path: "/contact" },
+      ],
+      schemas: [
+        {
           "@context": "https://schema.org",
           "@type": "ContactPage",
+          "@id": `${SITE_URL}/contact#webpage`,
+          url: `${SITE_URL}/contact`,
           name: "Contact MEZIU CONSTRUCTION LLC",
           description: DESCRIPTION,
-          mainEntity: {
-            "@type": "GeneralContractor",
-            name: "MEZIU CONSTRUCTION LLC",
-            telephone: "+1-201-844-2427",
-            email: "meziullc@gmail.com",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Cliffwood",
-              addressLocality: "Cliffwood",
-              addressRegion: "NJ",
-              addressCountry: "US",
-            },
-            openingHoursSpecification: [
-              {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                opens: "07:00",
-                closes: "18:00",
-              },
-            ],
-            founder: {
-              "@type": "Person",
-              name: "Luan Meziu",
-              jobTitle: "Master Contractor & Owner",
-            },
-            areaServed: [
-              "Cliffwood, NJ",
-              "Clifton, NJ",
-              "Passaic, NJ",
-              "Paterson, NJ",
-              "Hackensack, NJ",
-              "Paramus, NJ",
-              "Wayne, NJ",
-              "Ridgewood, NJ",
-            ],
-          },
-        }),
-      },
-    ],
-  }),
+          mainEntity: buildGeneralContractorEntity(),
+        },
+      ],
+    }),
   component: ContactPage,
 });
 
@@ -196,6 +160,8 @@ function ContactPage() {
     const email = String(data.get("email") || "");
     const phone = String(data.get("phone") || "");
     const streetAddress = String(data.get("streetAddress") || "");
+    const city = String(data.get("city") || "");
+    const zipCode = String(data.get("zipCode") || "");
     const message = String(data.get("message") || "");
 
     try {
@@ -211,6 +177,8 @@ function ContactPage() {
             "Phone Number": phone,
             "Email Address": email,
             "Street Address": streetAddress || "Not provided",
+            "City/Town": city || "Not provided",
+            "ZIP Code": zipCode || "Not provided",
             "Service of Interest": selectedService,
             "Preferred Contact Method": preferredContact,
             "Best Time to Contact": bestTime,
@@ -220,6 +188,8 @@ function ContactPage() {
           },
         },
       });
+      trackEvent("contact_form_submit", { service_type: selectedService, inquiry_type: inquiryType });
+      form.reset();
       setSubmitted(true);
     } catch (err) {
       console.error("Zoho Email Error:", err);
@@ -281,7 +251,7 @@ function ContactPage() {
                 {/* Action Buttons */}
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <a
-                    href={`tel:${BUSINESS.phone}`}
+                    href={BUSINESS.phoneHref}
                     className="inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#E56E1A] to-[#F17B24] px-8 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-lg shadow-orange-500/25 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                   >
                     <Phone className="w-4 h-4 fill-current" />
@@ -375,7 +345,7 @@ function ContactPage() {
                     Phone / Hotline
                   </span>
                   <h3 className="text-lg font-black text-slate-950">
-                    <a href={`tel:${BUSINESS.phone}`} className="hover:text-[#E56E1A]">
+                    <a href={BUSINESS.phoneHref} className="hover:text-[#E56E1A]">
                       {BUSINESS.phone}
                     </a>
                   </h3>
@@ -492,7 +462,7 @@ function ContactPage() {
 
               <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
                 <a
-                  href={`tel:${BUSINESS.phone}`}
+                  href={BUSINESS.phoneHref}
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-[#E56E1A] px-7 text-xs font-black uppercase tracking-wider text-white hover:bg-[#d46215] transition-all cursor-pointer shadow-lg"
                 >
                   <Phone className="w-3.5 h-3.5 fill-current" />
@@ -1108,7 +1078,7 @@ function ContactPage() {
               </Link>
 
               <a
-                href={`tel:${BUSINESS.phone}`}
+                href={BUSINESS.phoneHref}
                 className="inline-flex h-13 items-center justify-center gap-3 rounded-full bg-slate-950 px-8 sm:px-9 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-2xl transition-all duration-300 hover:bg-slate-900 hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-[#E56E1A] fill-current" />

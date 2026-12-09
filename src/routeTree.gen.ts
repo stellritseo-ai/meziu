@@ -16,7 +16,11 @@ import { Route as FreeEstimateRouteImport } from './routes/free-estimate'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
+import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
 import { Route as ServicesBathroomRouteImport } from './routes/services.bathroom'
 import { Route as ServicesCommercialConstructionRouteImport } from './routes/services.commercial-construction'
 import { Route as ServicesConcreteRouteImport } from './routes/services.concrete'
@@ -63,9 +67,29 @@ const ReviewsRoute = ReviewsRouteImport.update({
   path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiceAreasRoute = ServiceAreasRouteImport.update({
+  id: '/service-areas',
+  path: '/service-areas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsSlugRoute = LocationsSlugRouteImport.update({
+  id: '/locations/$slug',
+  path: '/locations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesBathroomRoute = ServicesBathroomRouteImport.update({
@@ -129,7 +153,10 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRoute
   '/reviews': typeof ReviewsRoute
+  '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/locations/$slug': typeof LocationsSlugRoute
   '/services/bathroom': typeof ServicesBathroomRoute
   '/services/commercial-construction': typeof ServicesCommercialConstructionRoute
   '/services/concrete': typeof ServicesConcreteRoute
@@ -140,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/services/masonry': typeof ServicesMasonryRoute
   '/services/pavers': typeof ServicesPaversRoute
   '/services/stonework': typeof ServicesStoneworkRoute
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -149,7 +177,10 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRoute
   '/reviews': typeof ReviewsRoute
+  '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/locations/$slug': typeof LocationsSlugRoute
   '/services/bathroom': typeof ServicesBathroomRoute
   '/services/commercial-construction': typeof ServicesCommercialConstructionRoute
   '/services/concrete': typeof ServicesConcreteRoute
@@ -160,6 +191,7 @@ export interface FileRoutesByTo {
   '/services/masonry': typeof ServicesMasonryRoute
   '/services/pavers': typeof ServicesPaversRoute
   '/services/stonework': typeof ServicesStoneworkRoute
+  '/guides': typeof GuidesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -170,7 +202,10 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRoute
   '/reviews': typeof ReviewsRoute
+  '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/locations/$slug': typeof LocationsSlugRoute
   '/services/bathroom': typeof ServicesBathroomRoute
   '/services/commercial-construction': typeof ServicesCommercialConstructionRoute
   '/services/concrete': typeof ServicesConcreteRoute
@@ -181,6 +216,7 @@ export interface FileRoutesById {
   '/services/masonry': typeof ServicesMasonryRoute
   '/services/pavers': typeof ServicesPaversRoute
   '/services/stonework': typeof ServicesStoneworkRoute
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -192,7 +228,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/projects'
     | '/reviews'
+    | '/service-areas'
     | '/terms'
+    | '/guides/$slug'
+    | '/locations/$slug'
     | '/services/bathroom'
     | '/services/commercial-construction'
     | '/services/concrete'
@@ -203,6 +242,7 @@ export interface FileRouteTypes {
     | '/services/masonry'
     | '/services/pavers'
     | '/services/stonework'
+    | '/guides/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -212,7 +252,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/projects'
     | '/reviews'
+    | '/service-areas'
     | '/terms'
+    | '/guides/$slug'
+    | '/locations/$slug'
     | '/services/bathroom'
     | '/services/commercial-construction'
     | '/services/concrete'
@@ -223,6 +266,7 @@ export interface FileRouteTypes {
     | '/services/masonry'
     | '/services/pavers'
     | '/services/stonework'
+    | '/guides'
   id:
     | '__root__'
     | '/'
@@ -232,7 +276,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/projects'
     | '/reviews'
+    | '/service-areas'
     | '/terms'
+    | '/guides/$slug'
+    | '/locations/$slug'
     | '/services/bathroom'
     | '/services/commercial-construction'
     | '/services/concrete'
@@ -243,6 +290,7 @@ export interface FileRouteTypes {
     | '/services/masonry'
     | '/services/pavers'
     | '/services/stonework'
+    | '/guides/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -253,7 +301,10 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProjectsRoute: typeof ProjectsRoute
   ReviewsRoute: typeof ReviewsRoute
+  ServiceAreasRoute: typeof ServiceAreasRoute
   TermsRoute: typeof TermsRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
+  LocationsSlugRoute: typeof LocationsSlugRoute
   ServicesBathroomRoute: typeof ServicesBathroomRoute
   ServicesCommercialConstructionRoute: typeof ServicesCommercialConstructionRoute
   ServicesConcreteRoute: typeof ServicesConcreteRoute
@@ -264,6 +315,7 @@ export interface RootRouteChildren {
   ServicesMasonryRoute: typeof ServicesMasonryRoute
   ServicesPaversRoute: typeof ServicesPaversRoute
   ServicesStoneworkRoute: typeof ServicesStoneworkRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -317,11 +369,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service-areas': {
+      id: '/service-areas'
+      path: '/service-areas'
+      fullPath: '/service-areas'
+      preLoaderRoute: typeof ServiceAreasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/$slug': {
+      id: '/locations/$slug'
+      path: '/locations/$slug'
+      fullPath: '/locations/$slug'
+      preLoaderRoute: typeof LocationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/bathroom': {
@@ -405,7 +485,10 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProjectsRoute: ProjectsRoute,
   ReviewsRoute: ReviewsRoute,
+  ServiceAreasRoute: ServiceAreasRoute,
   TermsRoute: TermsRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
+  LocationsSlugRoute: LocationsSlugRoute,
   ServicesBathroomRoute: ServicesBathroomRoute,
   ServicesCommercialConstructionRoute: ServicesCommercialConstructionRoute,
   ServicesConcreteRoute: ServicesConcreteRoute,
@@ -416,6 +499,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesMasonryRoute: ServicesMasonryRoute,
   ServicesPaversRoute: ServicesPaversRoute,
   ServicesStoneworkRoute: ServicesStoneworkRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,7 +1,7 @@
 export interface EmailPayload {
   subject: string;
-  fromName?: string;
-  replyTo?: string;
+  fromName?: string | undefined;
+  replyTo?: string | undefined;
   fields: Record<string, string>;
 }
 
@@ -15,7 +15,7 @@ export async function sendZohoEmail(payload: { data: EmailPayload }) {
   });
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
+    const errorData = (await response.json().catch(() => ({}))) as { error?: string };
     throw new Error(
       errorData.error || `Failed to send email (Status: ${response.status})`
     );

@@ -38,6 +38,8 @@ import {
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BUSINESS } from "@/lib/site";
+import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
+import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
 // Authentic project assets
 import kitchenHeroImg from "@/assets/kitchen.jpg";
@@ -53,6 +55,27 @@ import kitchenComboImg from "@/assets/gallery/471443350_899268758943334_14167960
 import kitchenOpenImg from "@/assets/gallery/471539810_899268755610001_5277995264757783368_n.jpg";
 
 export const Route = createFileRoute("/services/kitchen")({
+  head: () =>
+    buildPageHead({
+      title: "Kitchen Remodeling Contractor in Cliffwood, NJ | MEZIU CONSTRUCTION LLC",
+      description: "Full-service kitchen remodeling in Cliffwood, Matawan, Old Bridge & Monmouth County, NJ. Custom cabinetry, quartz countertops, islands, tile & layout upgrades. Free estimates.",
+      path: "/services/kitchen",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/#services" },
+        { name: "Kitchen Remodeling", path: "/services/kitchen" },
+      ],
+      schemas: [
+        buildServiceSchema({
+          name: "Kitchen Remodeling Services in Cliffwood & NJ",
+          serviceType: "Kitchen Remodeling",
+          description: "Full-service kitchen remodeling in Cliffwood, Matawan, Old Bridge & Monmouth County, NJ. Custom cabinetry, quartz countertops, islands, tile & layout upgrades. Free estimates.",
+          path: "/services/kitchen",
+          offers: ["Full Kitchen Remodeling & Layout Redesign","Custom Cabinetry & Islands","Quartz & Granite Countertops","Kitchen Tile Backsplashes & Flooring","Structural Wall Removal & Lighting"],
+        }),
+        buildFaqSchema(KITCHEN_FAQS),
+      ],
+    }),
   component: KitchenRemodelingPage,
 });
 
@@ -347,26 +370,26 @@ const KITCHEN_PORTFOLIO = [
   },
 ];
 
-/* ── Northern NJ Service Towns ── */
+/* ── Central & Monmouth County NJ Service Towns ── */
 const TOWNS = [
   "Cliffwood (HQ)",
-  "Clifton",
-  "Passaic",
-  "Paterson",
-  "Hackensack",
-  "Elmwood Park",
-  "Lodi",
-  "Saddle Brook",
-  "Paramus",
-  "Wayne",
-  "Ridgewood",
-  "Glen Rock",
-  "Fair Lawn",
-  "Allendale",
-  "Wyckoff",
-  "Bergen County",
-  "Passaic County",
-  "Essex County",
+  "Aberdeen",
+  "Matawan",
+  "Old Bridge",
+  "Hazlet",
+  "Holmdel",
+  "Middletown",
+  "Keyport",
+  "Marlboro",
+  "Sayreville",
+  "South Amboy",
+  "Red Bank",
+  "Freehold",
+  "Woodbridge",
+  "Edison",
+  "Monmouth County",
+  "Middlesex County",
+  "40-Mile NJ Radius",
 ];
 
 /* ── 9 Kitchen FAQs ── */
@@ -459,7 +482,7 @@ function KitchenRemodelingPage() {
 
                 {/* Main Headline */}
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.08]">
-                  Professional <span className="text-[#E56E1A]">Kitchen</span> Remodeling
+                  Kitchen Remodeling in <span className="text-[#E56E1A]">Cliffwood &amp; Central NJ</span>
                 </h1>
 
                 {/* Sub-headline */}
@@ -503,7 +526,7 @@ function KitchenRemodelingPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
-                    <span className="text-xs font-bold text-slate-800">4.9/5 Star Rating</span>
+                    <span className="text-xs font-bold text-slate-800">Est. 2009 • Family-Owned</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-[#E56E1A] shrink-0" />
@@ -520,7 +543,7 @@ function KitchenRemodelingPage() {
                     src={kitchenHeroImg}
                     alt="Stunning modern kitchen renovation with quartz island and custom cabinets"
                     className="w-full h-[420px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  fetchPriority="high" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   
                   {/* Floating Trust Card Overlay */}
@@ -557,7 +580,7 @@ function KitchenRemodelingPage() {
                     src={kitchenCabinetImg}
                     alt="Custom kitchen cabinetry and quartz countertops"
                     className="w-full h-80 object-cover"
-                  />
+                  loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-bold">
                     Custom Shaker Cabinetry &amp; Stainless Steel Integration
@@ -605,28 +628,28 @@ function KitchenRemodelingPage() {
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">All Trades Under One Roof</h4>
+                      <h3 className="text-xs font-bold text-slate-900">All Trades Under One Roof</h3>
                       <p className="text-[11px] text-slate-500">Demolition, plumbing, electrical, framing, and tile</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Custom 3D Layout &amp; Storage</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Custom 3D Layout &amp; Storage</h3>
                       <p className="text-[11px] text-slate-500">Optimized workflow, deep pantries, and spice pullouts</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Direct Owner Oversight</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Direct Owner Oversight</h3>
                       <p className="text-[11px] text-slate-500">Luan Meziu on-site ensuring master craftsmanship</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-5 h-5 text-[#E56E1A] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h4>
+                      <h3 className="text-xs font-bold text-slate-900">Bilingual Support (EN/ES)</h3>
                       <p className="text-[11px] text-slate-500">Hablamos español con total fluidez</p>
                     </div>
                   </div>
@@ -727,14 +750,14 @@ function KitchenRemodelingPage() {
                       {/* Left/Right Image */}
                       <div className={cn("lg:col-span-5", isEven ? "lg:order-1" : "lg:order-2")}>
                         <div
-                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Northern NJ" })}
+                          onClick={() => setSelectedImage({ src: svc.image, title: svc.title, location: "Central & Monmouth County NJ" })}
                           className="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-100 group cursor-pointer"
                         >
                           <img
                             src={svc.image}
                             alt={svc.alt}
                             className="w-full h-72 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
-                          />
+                          loading="lazy" decoding="async" />
                           <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-slate-900 text-xs font-bold shadow-lg">
                               <ZoomIn className="w-3.5 h-3.5 text-[#E56E1A]" />
@@ -889,7 +912,7 @@ function KitchenRemodelingPage() {
                       src={proj.image}
                       alt={proj.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    loading="lazy" decoding="async" />
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-black uppercase tracking-wide text-slate-900 shadow-sm">
                       {proj.category}
                     </div>
@@ -928,7 +951,7 @@ function KitchenRemodelingPage() {
             
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-950">
-                Serving Northern New Jersey
+                Serving Monmouth & Middlesex County, NJ
               </h2>
               <p className="text-sm text-slate-600">
                 We provide expert kitchen remodeling services within a 40-mile radius of Cliffwood, NJ, including:
@@ -1047,12 +1070,13 @@ function KitchenRemodelingPage() {
             {/* Reassurance Footer Quote */}
             <div className="pt-6 border-t border-white/20 max-w-3xl mx-auto">
               <p className="text-xs sm:text-sm text-white/85 italic leading-relaxed">
-                "{BUSINESS.name} is a family-owned, licensed, and insured kitchen remodeling contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first design to the final finishing touch."
-              </p>
+                "{BUSINESS.name} is a family-owned, licensed, and insured kitchen remodeling contractor serving Cliffwood, NJ, and a 40-mile radius since 2009. We are committed to quality craftsmanship, transparency, and customer satisfaction—from the first design to the final finishing touch.
+                  </p>
             </div>
 
           </div>
         </section>
+        <ServiceCrossLinks serviceKey="kitchen" />
       </main>
 
       {/* ── LIGHTBOX MODAL ── */}
@@ -1077,7 +1101,7 @@ function KitchenRemodelingPage() {
               src={selectedImage.src}
               alt={selectedImage.title}
               className="w-full max-h-[75vh] object-contain rounded-2xl bg-slate-100"
-            />
+            loading="lazy" decoding="async" />
 
             <div className="p-4 flex items-center justify-between">
               <div>

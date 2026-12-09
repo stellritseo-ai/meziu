@@ -126,6 +126,9 @@ function CardContent({ s }: { s: ServiceItem }) {
       <img
         src={s.image}
         alt={s.alt}
+        width={600}
+        height={400}
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
         loading="lazy"
       />
@@ -154,13 +157,12 @@ function CardContent({ s }: { s: ServiceItem }) {
               <p className="text-[12px] text-white/80 leading-snug mt-2 line-clamp-3">
                 {s.copy}
               </p>
-              <a
-                href={s.href}
-                className="mt-3.5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-primary-foreground shadow-md transition-all duration-300 hover:bg-primary/90 hover:scale-105 active:scale-95 cursor-pointer w-fit"
+              <span
+                className="mt-3.5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-primary-foreground shadow-md transition-all duration-300 group-hover:bg-primary/90 w-fit"
               >
-                <span>Read More</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
+                <span>Explore Service</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
             </div>
           </div>
         </div>
