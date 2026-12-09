@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
   DEFAULT_OG_IMAGE,
-  GOOGLE_SITE_VERIFICATION,
   SITE_URL,
   buildGeneralContractorEntity,
 } from "../lib/seo";
@@ -131,7 +130,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-        { name: "google-site-verification", content: GOOGLE_SITE_VERIFICATION },
         {
           name: "robots",
           content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -174,6 +172,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta name="google-site-verification" content="RvTkWSiFa8GtzbKKaCRWGypHYdyua2JBL3djIwtwDLA" />
         <HeadContent />
       </head>
       <body suppressHydrationWarning>
