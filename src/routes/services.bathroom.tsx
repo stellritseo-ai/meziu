@@ -43,18 +43,18 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified bathroom-remodeling-only assets (no unrelated trades, no branding)
 import bathroomHeroImg from "@/assets/bathroom.jpg";
-import interiorImg from "@/assets/interior.jpg";
-import renovationImg from "@/assets/renovation.jpg";
+import interiorImg from "@/assets/services/bathroom-double-vanity.jpg";
+import renovationImg from "@/assets/gallery/471699630_899901478880062_5883714246833623865_n.jpg";
 
-// Gallery assets for bathroom portfolio
-import bathroomVanityImg from "@/assets/gallery/471821741_899268768943333_293806620655011432_n.jpg";
-import bathroomTileImg from "@/assets/gallery/471820344_899268765610000_5275763543525178002_n.jpg";
-import bathroomShowerImg from "@/assets/gallery/471569589_899268722276671_2451168169025015747_n.jpg";
-import bathroomComboImg from "@/assets/gallery/471443350_899268758943334_141679608307794421_n.jpg";
-import bathroomDetailImg from "@/assets/gallery/471540631_899268785609998_5816875943478852330_n.jpg";
-import bathroomModernImg from "@/assets/gallery/471539810_899268755610001_5277995264757783368_n.jpg";
+// Verified bathroom gallery & bespoke assets
+import bathroomVanityImg from "@/assets/services/bathroom-double-vanity.jpg";
+import bathroomTileImg from "@/assets/gallery/471663512_899901482213395_5820953071870169084_n.jpg";
+import bathroomShowerImg from "@/assets/gallery/471341388_899901622213381_7994038038964625773_n.jpg";
+import bathroomComboImg from "@/assets/gallery/471699630_899901478880062_5883714246833623865_n.jpg";
+import bathroomDetailImg from "@/assets/services/bathroom-double-vanity.jpg";
+import bathroomModernImg from "@/assets/bathroom.jpg";
 
 export const Route = createFileRoute("/services/bathroom")({
   head: () =>

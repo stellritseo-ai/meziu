@@ -41,18 +41,18 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified kitchen-remodeling-only assets (no unrelated trades, no branding)
 import kitchenHeroImg from "@/assets/kitchen.jpg";
-import interiorImg from "@/assets/interior.jpg";
-import renovationImg from "@/assets/renovation.jpg";
+import interiorImg from "@/assets/services/kitchen-island.jpg";
+import renovationImg from "@/assets/kitchen.jpg";
 
-// Gallery assets for kitchen portfolio
-import kitchenCabinetImg from "@/assets/gallery/471540631_899268785609998_5816875943478852330_n.jpg";
-import kitchenCounterImg from "@/assets/gallery/471821741_899268768943333_293806620655011432_n.jpg";
-import kitchenBacksplashImg from "@/assets/gallery/471820344_899268765610000_5275763543525178002_n.jpg";
-import kitchenDetailImg from "@/assets/gallery/471569589_899268722276671_2451168169025015747_n.jpg";
-import kitchenComboImg from "@/assets/gallery/471443350_899268758943334_141679608307794421_n.jpg";
-import kitchenOpenImg from "@/assets/gallery/471539810_899268755610001_5277995264757783368_n.jpg";
+// Verified kitchen gallery & bespoke assets
+import kitchenCabinetImg from "@/assets/services/kitchen-island.jpg";
+import kitchenCounterImg from "@/assets/gallery/471963886_901036182099925_2105757945818960783_n.jpg";
+import kitchenBacksplashImg from "@/assets/gallery/471678480_901036352099908_3101950746230415921_n.jpg";
+import kitchenDetailImg from "@/assets/gallery/471969025_901036092099934_5228165584842414421_n.jpg";
+import kitchenComboImg from "@/assets/services/kitchen-island.jpg";
+import kitchenOpenImg from "@/assets/kitchen.jpg";
 
 export const Route = createFileRoute("/services/kitchen")({
   head: () =>

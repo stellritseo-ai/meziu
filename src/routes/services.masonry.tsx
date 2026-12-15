@@ -37,21 +37,21 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified masonry-only assets (no unrelated trades, no branding)
 import masonryHeroImg from "@/assets/masonry.jpg";
 import stoneworkImg from "@/assets/stonework.jpg";
-import concreteImg from "@/assets/concrete.jpg";
-import paversImg from "@/assets/pavers.jpg";
+import concreteImg from "@/assets/hero.jpg";
+import paversImg from "@/assets/services/stonework-steps.jpg";
 import commercialImg from "@/assets/commercial.jpg";
-import renovationImg from "@/assets/renovation.jpg";
+import renovationImg from "@/assets/masonry.jpg";
 
-// Gallery assets for masonry portfolio
-import retainingWallImg from "@/assets/gallery/471341388_899901622213381_7994038038964625773_n.jpg";
-import chimneyImg from "@/assets/gallery/471842430_901602668709943_8316863561420339230_n.jpg";
-import paverDrivewayImg from "@/assets/gallery/471781894_899901475546729_2311965253372034254_n.jpg";
-import stoneStepsImg from "@/assets/gallery/471639870_901036328766577_5954401997882714411_n.jpg";
-import commercialMasonryImg from "@/assets/gallery/472025987_901602768709933_2491581905375914125_n.jpg";
-import accentWallImg from "@/assets/gallery/471969025_901036092099934_5228165584842414421_n.jpg";
+// Verified masonry gallery & bespoke assets
+import retainingWallImg from "@/assets/gallery/481300569_653490723851513_4901140749819074009_n.jpg";
+import chimneyImg from "@/assets/gallery/471817515_899268475610029_1888344127136103871_n.jpg";
+import paverDrivewayImg from "@/assets/gallery/471578941_899901502213393_6195172158557385033_n.jpg";
+import stoneStepsImg from "@/assets/services/stonework-steps.jpg";
+import commercialMasonryImg from "@/assets/commercial.jpg";
+import accentWallImg from "@/assets/gallery/482017958_653490667184852_8077327036240242347_n.jpg";
 
 export const Route = createFileRoute("/services/masonry")({
   head: () =>

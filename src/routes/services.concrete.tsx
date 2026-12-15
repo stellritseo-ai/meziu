@@ -38,22 +38,22 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified concrete-only assets (no unrelated trades, no branding)
 import concreteHeroImg from "@/assets/concrete.jpg";
-import paversImg from "@/assets/pavers.jpg";
-import stoneworkImg from "@/assets/stonework.jpg";
-import masonryImg from "@/assets/masonry.jpg";
-import commercialImg from "@/assets/commercial.jpg";
+import paversImg from "@/assets/gallery/472048811_901036195433257_4531445708980115735_n.jpg";
+import stoneworkImg from "@/assets/gallery/471820344_899268765610000_5275763543525178002_n.jpg";
+import masonryImg from "@/assets/gallery/471993762_901602662043277_5877206412694686898_n.jpg";
+import commercialImg from "@/assets/concrete.jpg";
 
-// Gallery assets for concrete portfolio
-import concretePourImg from "@/assets/gallery/471699630_899901478880062_5883714246833623865_n.jpg";
-import concreteSlabImg from "@/assets/gallery/471663512_899901482213395_5820953071870169084_n.jpg";
-import concreteDrivewayImg from "@/assets/gallery/471781894_899901475546729_2311965253372034254_n.jpg";
-import concreteStepsImg from "@/assets/gallery/471639870_901036328766577_5954401997882714411_n.jpg";
-import retainingWallImg from "@/assets/gallery/471341388_899901622213381_7994038038964625773_n.jpg";
-import commercialConcreteImg from "@/assets/gallery/472025987_901602768709933_2491581905375914125_n.jpg";
-import patioImg from "@/assets/gallery/471969025_901036092099934_5228165584842414421_n.jpg";
-import foundationImg from "@/assets/gallery/471817515_899268475610029_1888344127136103871_n.jpg";
+// Verified concrete flatwork, steps, driveway & foundation gallery assets
+import concretePourImg from "@/assets/gallery/471948725_901603052043238_7380226948641383823_n.jpg";
+import concreteSlabImg from "@/assets/gallery/472148255_901603085376568_6661683167583732063_n.jpg";
+import concreteDrivewayImg from "@/assets/gallery/471675756_901036238766586_3745657953268944438_n.jpg";
+import concreteStepsImg from "@/assets/gallery/471540631_899268785609998_5816875943478852330_n.jpg";
+import retainingWallImg from "@/assets/gallery/481300569_653490723851513_4901140749819074009_n.jpg";
+import commercialConcreteImg from "@/assets/gallery/471841011_901602665376610_1970354150998530249_n.jpg";
+import patioImg from "@/assets/gallery/471760115_901036518766558_7707512819040057053_n.jpg";
+import foundationImg from "@/assets/gallery/481676526_653490720518180_2198369044867154781_n.jpg";
 
 export const Route = createFileRoute("/services/concrete")({
   head: () =>

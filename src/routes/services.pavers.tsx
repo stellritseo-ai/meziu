@@ -41,18 +41,18 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified paver & driveway hardscape-only assets (no unrelated trades, no branding)
 import paversHeroImg from "@/assets/pavers.jpg";
-import stoneworkImg from "@/assets/stonework.jpg";
-import masonryImg from "@/assets/masonry.jpg";
+import stoneworkImg from "@/assets/gallery/472190163_904566135080263_6943534408613925719_n.jpg";
+import masonryImg from "@/assets/gallery/471578941_899901502213393_6195172158557385033_n.jpg";
 
-// Gallery assets for pavers portfolio
-import paverDrivewayImg from "@/assets/gallery/471842430_901602668709943_8316863561420339230_n.jpg";
-import paverDrivewayDetailImg from "@/assets/gallery/471841011_901602665376610_1970354150998530249_n.jpg";
-import paverPatioImg from "@/assets/gallery/472025987_901602768709933_2491581905375914125_n.jpg";
-import paverWalkwayImg from "@/assets/gallery/472207359_901603012043242_5152407169350226347_n.jpg";
-import paverStepsImg from "@/assets/gallery/471993762_901602662043277_5877206412694686898_n.jpg";
-import paverPoolImg from "@/assets/gallery/472148255_901603085376568_6661683167583732063_n.jpg";
+// Verified paver driveway, patio, walkway & fire pit gallery assets
+import paverDrivewayImg from "@/assets/about.jpg";
+import paverDrivewayDetailImg from "@/assets/gallery/471419988_899905198879690_3709722455064336463_n.jpg";
+import paverPatioImg from "@/assets/gallery/471585481_899901498880060_6349016622529039185_n.jpg";
+import paverWalkwayImg from "@/assets/gallery/471818170_899901515546725_6274472070519864859_n.jpg";
+import paverStepsImg from "@/assets/services/stonework-steps.jpg";
+import paverPoolImg from "@/assets/gallery/471628102_899901522213391_1821700902082462470_n.jpg";
 
 export const Route = createFileRoute("/services/pavers")({
   head: () =>

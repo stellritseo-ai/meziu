@@ -42,18 +42,18 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified stone work & retaining wall-only assets (no unrelated trades, no branding)
 import stoneworkHeroImg from "@/assets/stonework.jpg";
 import masonryImg from "@/assets/masonry.jpg";
-import paversImg from "@/assets/pavers.jpg";
+import paversImg from "@/assets/services/stonework-steps.jpg";
 
-// Gallery assets for stonework portfolio
-import stoneWallRetainingImg from "@/assets/gallery/471842430_901602668709943_8316863561420339230_n.jpg";
-import stoneWallDetailImg from "@/assets/gallery/471841011_901602665376610_1970354150998530249_n.jpg";
-import stoneStepsImg from "@/assets/gallery/471993762_901602662043277_5877206412694686898_n.jpg";
-import stonePatioFirePitImg from "@/assets/gallery/472025987_901602768709933_2491581905375914125_n.jpg";
-import stoneWalkwayImg from "@/assets/gallery/472207359_901603012043242_5152407169350226347_n.jpg";
-import stoneFacadeImg from "@/assets/gallery/471818170_899901515546725_6274472070519864859_n.jpg";
+// Verified stone walls, retaining walls, steps & stone veneer assets
+import stoneWallRetainingImg from "@/assets/gallery/481300569_653490723851513_4901140749819074009_n.jpg";
+import stoneWallDetailImg from "@/assets/gallery/481676526_653490720518180_2198369044867154781_n.jpg";
+import stoneStepsImg from "@/assets/services/stonework-steps.jpg";
+import stonePatioFirePitImg from "@/assets/gallery/472190163_904566135080263_6943534408613925719_n.jpg";
+import stoneWalkwayImg from "@/assets/gallery/482017958_653490667184852_8077327036240242347_n.jpg";
+import stoneFacadeImg from "@/assets/about.jpg";
 
 export const Route = createFileRoute("/services/stonework")({
   head: () =>

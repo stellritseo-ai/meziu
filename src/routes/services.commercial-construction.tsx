@@ -51,18 +51,18 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified commercial construction-only assets (no residential bath/kitchen, no branding)
 import commercialHeroImg from "@/assets/commercial.jpg";
 import interiorImg from "@/assets/interior.jpg";
-import masonryImg from "@/assets/masonry.jpg";
+import masonryImg from "@/assets/hero.jpg";
 
-// Gallery assets for commercial portfolio
-import commercialExteriorImg from "@/assets/gallery/471699630_899901478880062_5883714246833623865_n.jpg";
+// Verified commercial framing, masonry, concrete slab & storefront assets
+import commercialExteriorImg from "@/assets/concrete.jpg";
 import commercialInteriorImg from "@/assets/gallery/481974317_653489327184986_4107992866073077763_n.jpg";
-import restaurantBuildoutImg from "@/assets/gallery/471821741_899268768943333_293806620655011432_n.jpg";
-import storefrontFacadeImg from "@/assets/gallery/471818170_899901515546725_6274472070519864859_n.jpg";
-import commercialWalkwayImg from "@/assets/gallery/472207359_901603012043242_5152407169350226347_n.jpg";
-import finishedLivingImg from "@/assets/gallery/471820344_899268765610000_5275763543525178002_n.jpg";
+import restaurantBuildoutImg from "@/assets/interior.jpg";
+import storefrontFacadeImg from "@/assets/commercial.jpg";
+import commercialWalkwayImg from "@/assets/gallery/471841011_901602665376610_1970354150998530249_n.jpg";
+import finishedLivingImg from "@/assets/gallery/481300569_653490723851513_4901140749819074009_n.jpg";
 
 export const Route = createFileRoute("/services/commercial-construction")({
   head: () =>

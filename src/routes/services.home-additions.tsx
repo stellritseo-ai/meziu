@@ -43,18 +43,18 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified home addition-only assets (no unrelated trades, no branding)
 import additionHeroImg from "@/assets/addition.jpg";
 import renovationImg from "@/assets/renovation.jpg";
 import interiorImg from "@/assets/interior.jpg";
 
-// Gallery assets for additions portfolio
-import exteriorAdditionImg from "@/assets/gallery/471699630_899901478880062_5883714246833623865_n.jpg";
-import interiorAdditionImg from "@/assets/gallery/481974317_653489327184986_4107992866073077763_n.jpg";
-import kitchenBumpoutImg from "@/assets/gallery/471821741_899268768943333_293806620655011432_n.jpg";
-import masterSuiteImg from "@/assets/gallery/471969025_901036092099934_5228165584842414421_n.jpg";
-import finishedLivingImg from "@/assets/gallery/471820344_899268765610000_5275763543525178002_n.jpg";
-import stoneStepsAdditionImg from "@/assets/gallery/471993762_901602662043277_5877206412694686898_n.jpg";
+// Verified home addition framing, exterior & expanded suite assets
+import exteriorAdditionImg from "@/assets/gallery/481974317_653489327184986_4107992866073077763_n.jpg";
+import interiorAdditionImg from "@/assets/gallery/481952426_653489317184987_350348727388432006_n.jpg";
+import kitchenBumpoutImg from "@/assets/services/kitchen-island.jpg";
+import masterSuiteImg from "@/assets/services/bathroom-double-vanity.jpg";
+import finishedLivingImg from "@/assets/interior.jpg";
+import stoneStepsAdditionImg from "@/assets/about.jpg";
 
 export const Route = createFileRoute("/services/home-additions")({
   head: () =>

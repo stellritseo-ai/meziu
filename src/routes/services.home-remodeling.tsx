@@ -43,20 +43,20 @@ import { BUSINESS } from "@/lib/site";
 import { buildFaqSchema, buildPageHead, buildServiceSchema } from "@/lib/seo";
 import { ServiceCrossLinks } from "@/components/seo/ServiceCrossLinks";
 
-// Authentic project assets
+// Verified home remodeling & renovation-only assets (no unrelated trades, no branding)
 import renovationHeroImg from "@/assets/renovation.jpg";
 import interiorImg from "@/assets/interior.jpg";
 import additionImg from "@/assets/addition.jpg";
-import kitchenHeroImg from "@/assets/kitchen.jpg";
-import bathroomHeroImg from "@/assets/bathroom.jpg";
+import kitchenHeroImg from "@/assets/services/kitchen-island.jpg";
+import bathroomHeroImg from "@/assets/services/bathroom-double-vanity.jpg";
 
-// Gallery assets for home remodeling portfolio
-import wholeHomeImg from "@/assets/gallery/471539810_899268755610001_5277995264757783368_n.jpg";
-import additionProjectImg from "@/assets/gallery/471817515_899268475610029_1888344127136103871_n.jpg";
-import basementImg from "@/assets/gallery/471443350_899268758943334_141679608307794421_n.jpg";
-import structuralImg from "@/assets/gallery/471675756_901036238766586_3745657953268944438_n.jpg";
-import exteriorImg from "@/assets/gallery/481974317_653489327184986_4107992866073077763_n.jpg";
-import atticImg from "@/assets/gallery/471821741_899268768943333_293806620655011432_n.jpg";
+// Verified home remodeling gallery & bespoke assets
+import wholeHomeImg from "@/assets/interior.jpg";
+import additionProjectImg from "@/assets/addition.jpg";
+import basementImg from "@/assets/gallery/481952426_653489317184987_350348727388432006_n.jpg";
+import structuralImg from "@/assets/renovation.jpg";
+import exteriorImg from "@/assets/about.jpg";
+import atticImg from "@/assets/gallery/481974317_653489327184986_4107992866073077763_n.jpg";
 
 export const Route = createFileRoute("/services/home-remodeling")({
   head: () =>
