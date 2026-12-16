@@ -200,31 +200,31 @@ export function Header() {
       {/* Main Navigation Bar */}
       <div
         className={cn(
-          "mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 transition-all duration-300",
+          "mx-auto flex w-full max-w-[1360px] items-center justify-between gap-4 xl:gap-6 px-4 sm:px-6 lg:px-8 transition-all duration-300",
           scrolled ? "h-16" : "h-20 lg:h-24"
         )}
       >
         {/* Brand Logo */}
         <a
           href="/"
-          className="flex shrink-0 items-center group transition-transform hover:opacity-95"
+          className="flex shrink-0 items-center group transition-opacity hover:opacity-95"
           aria-label={`${BUSINESS.name} home`}
         >
           <img
             src={logo}
             alt={BUSINESS.name}
-            width={200}
-            height={80}
+            width={180}
+            height={72}
             className={cn(
-              "object-contain origin-left transition-all duration-300 scale-105 sm:scale-115",
-              scrolled ? "h-11 sm:h-13 w-auto" : "h-14 sm:h-16 lg:h-19 w-auto"
+              "object-contain transition-all duration-300 w-auto",
+              scrolled ? "h-11 sm:h-12" : "h-14 sm:h-16 lg:h-[68px]"
             )}
           />
         </a>
 
         {/* Desktop Navigation Links */}
         <nav
-          className="hidden items-center gap-1.5 xl:gap-2 lg:flex ml-auto mr-4 xl:mr-6"
+          className="hidden xl:flex items-center justify-center gap-0.5 2xl:gap-1.5 min-w-0"
           aria-label="Primary Navigation"
         >
           {NAV.map((item) => {
@@ -235,7 +235,7 @@ export function Header() {
               return (
                 <div
                   key={item.href}
-                  className="relative"
+                  className="relative shrink-0"
                   onMouseEnter={handleServicesEnter}
                   onMouseLeave={handleServicesLeave}
                 >
@@ -246,7 +246,7 @@ export function Header() {
                       setServicesOpen(false);
                     }}
                     className={cn(
-                      "flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer select-none",
+                      "flex items-center gap-1 rounded-full px-2.5 2xl:px-3 py-2 text-[12px] font-bold uppercase tracking-wide transition-all duration-200 cursor-pointer select-none whitespace-nowrap",
                       isActive || servicesOpen
                         ? "bg-[#E56E1A] text-white shadow-sm shadow-orange-500/20"
                         : "text-slate-800 hover:bg-orange-50 hover:text-[#E56E1A]"
@@ -348,7 +348,7 @@ export function Header() {
                 href={item.href}
                 onClick={() => setActiveSection(item.href)}
                 className={cn(
-                  "flex items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 whitespace-nowrap",
+                  "flex shrink-0 items-center gap-1 rounded-full px-2.5 2xl:px-3 py-2 text-[12px] font-bold uppercase tracking-wide transition-all duration-200 active:scale-95 whitespace-nowrap",
                   isActive
                     ? "bg-[#E56E1A] text-white shadow-sm shadow-orange-500/20"
                     : "text-slate-800 hover:bg-orange-50 hover:text-[#E56E1A]"
@@ -361,23 +361,23 @@ export function Header() {
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
           {/* Phone Pill Button */}
           <a
             href={BUSINESS.phoneHref}
-            className="flex h-9 items-center gap-2 rounded-full bg-gradient-to-r from-[#E56E1A] to-[#F17B24] px-4 text-white shadow-sm shadow-orange-500/20 transition-all duration-300 hover:shadow-md hover:shadow-orange-500/30 hover:-translate-y-0.5 active:translate-y-0"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#E56E1A] to-[#F17B24] px-4 text-white shadow-sm shadow-orange-500/20 transition-all duration-300 hover:shadow-md hover:shadow-orange-500/30 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
           >
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#E56E1A] shadow-inner">
-              <Phone className="h-3 w-3 fill-current" />
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#E56E1A] shadow-inner">
+              <Phone className="h-3 w-3 fill-current" aria-hidden="true" />
             </div>
-            <span className="font-extrabold text-xs tracking-tight pr-0.5">
+            <span className="font-extrabold text-xs tracking-tight pr-0.5 whitespace-nowrap">
               {BUSINESS.phone}
             </span>
           </a>
         </div>
 
-        {/* Mobile Menu & Call Icon */}
-        <div className="flex items-center gap-2.5 lg:hidden">
+        {/* Mobile / Tablet Menu & Call Icon */}
+        <div className="flex shrink-0 items-center gap-2.5 xl:hidden">
           <a
             href={BUSINESS.phoneHref}
             aria-label={`Call ${BUSINESS.phone}`}
@@ -398,7 +398,7 @@ export function Header() {
 
       {/* Mobile Drawer Menu (Light Luxury Theme) */}
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-white/98 backdrop-blur-2xl text-slate-950 lg:hidden animate-in fade-in zoom-in-95 duration-300 origin-top">
+        <div className="fixed inset-0 z-50 flex flex-col bg-white/98 backdrop-blur-2xl text-slate-950 xl:hidden animate-in fade-in zoom-in-95 duration-300 origin-top">
           
           {/* Header Row */}
           <div className="container-x flex h-20 items-center justify-between border-b border-slate-200/80 bg-white/90 shrink-0">
